@@ -48,7 +48,11 @@ const year = new Date().getFullYear()
         :roles="experience.roles"
         :highlight="persona.highlight"
       />
-      <FlightPathMap :map="architecture" :roles="experience.roles" />
+      <FlightPathMap
+        :map="architecture"
+        :roles="experience.roles"
+        :tour="architecture.tours[persona.id]"
+      />
       <ExperienceTimeline :roles="experience.roles" />
       <SkillsSection :groups="skills.groups" />
       <EducationSection :education="education.education" />

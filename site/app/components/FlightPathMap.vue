@@ -4,8 +4,13 @@ import type { ArchitectureMap, MapNode, Role } from '../../schema/content'
 // Flight-path map (docs/04 §4): SVG drawn from architecture.yaml, plus the same
 // content as a list (screen readers, phones, no-JS). Involvement is shown by shape,
 // not colour alone: owned = filled, contributed = outlined, context = dashed.
-// Hover, focus or click a box to see its details (W4.2); persona tours come in W4.3.
-const { map, roles } = defineProps<{ map: ArchitectureMap; roles: Role[] }>()
+// Hover, focus or click a box to see its details (W4.2); persona tour (W4.3).
+const { map, roles, tour } = defineProps<{
+  map: ArchitectureMap
+  roles: Role[]
+  /** The active persona's tour: node ids in order (architecture.yaml `tours`). */
+  tour: string[]
+}>()
 
 // SVG units: positions are 0–100 in the YAML, scaled onto a 1000×620 canvas.
 const W = 1000
@@ -63,6 +68,15 @@ const togglePin = (id: string) => (pinned.value = pinned.value === id ? null : i
 const clear = () => {
   pinned.value = null
   preview.value = null
+  step.value = null
+}
+
+// Persona tour (W4.3): steps through the tour's node ids, pinning each one.
+const step = ref<number | null>(null)
+const goTo = (i: number) => {
+  step.value = i
+  pinned.value = tour[i] ?? null
+  preview.value = null
 }
 // The hint only makes sense once JS runs (without JS the cards below carry everything).
 const ready = ref(false)
@@ -74,6 +88,42 @@ onMounted(() => (ready.value = true))
     <h2 id="flight-path-title" class="font-mono text-xs tracking-widest text-muted uppercase">
       Flight path
     </h2>
+
+    <!-- Tour controls: space kept but invisible until JS runs (no dead buttons, no shift). -->
+    <div class="mt-4 flex min-h-10 flex-wrap items-center gap-3" :class="{ invisible: !ready }">
+      <button
+        v-if="step === null"
+        type="button"
+        class="rounded-md border border-accent px-4 py-2 text-sm font-medium text-accent"
+        @click="goTo(0)"
+      >
+        Take the tour ({{ tour.length }} stops)
+      </button>
+      <template v-else>
+        <span class="font-mono text-xs tracking-widest text-muted uppercase">
+          Stop {{ step + 1 }} of {{ tour.length }}
+        </span>
+        <button
+          type="button"
+          class="rounded-md border border-muted/40 px-3 py-1.5 text-sm disabled:opacity-40"
+          :disabled="step === 0"
+          @click="goTo(step - 1)"
+        >
+          Previous
+        </button>
+        <button
+          v-if="step < tour.length - 1"
+          type="button"
+          class="rounded-md bg-accent px-3 py-1.5 text-sm font-medium text-bg"
+          @click="goTo(step + 1)"
+        >
+          Next
+        </button>
+        <button type="button" class="px-2 py-1.5 text-sm text-muted underline" @click="clear">
+          End tour
+        </button>
+      </template>
+    </div>
 
     <!-- Diagram: tablet and up. The list below carries the same content for everyone. -->
     <!-- role="group", not "img": children of an img are hidden from screen readers,
@@ -109,7 +159,7 @@ onMounted(() => (ready.value = true))
         :y1="e.y1"
         :x2="e.x2"
         :y2="e.y2"
-        class="transition-opacity"
+        class="motion-safe:transition-opacity"
         :class="touches(e) ? 'stroke-accent' : 'stroke-muted'"
         :stroke-width="touches(e) ? 3 : 2"
         :opacity="lit && !touches(e) ? 0.25 : 1"
@@ -123,7 +173,7 @@ onMounted(() => (ready.value = true))
         role="button"
         :aria-label="`${n.label}: ${INVOLVEMENT[n.involvement]}, ${n.layer} layer`"
         :aria-pressed="pinned === n.id"
-        class="group cursor-pointer outline-none transition-opacity"
+        class="group cursor-pointer outline-none motion-safe:transition-opacity"
         :opacity="lit && !lit.has(n.id) ? 0.35 : 1"
         @mouseenter="preview = n.id"
         @mouseleave="preview = null"
@@ -183,9 +233,11 @@ onMounted(() => (ready.value = true))
       </g>
     </svg>
 
-    <!-- Detail panel (tablet and up). Fixed height, so hovering never shifts the page. -->
+    <!-- Detail panel. Tablet and up: fixed height, so hovering never shifts the page.
+         Phones (no diagram): shown only during a tour, so each stop is visible. -->
     <div
-      class="mt-4 hidden h-40 overflow-y-auto rounded-lg border border-muted/30 p-4 md:block"
+      class="mt-4 overflow-y-auto rounded-lg border border-muted/30 p-4 md:block md:h-40"
+      :class="step === null ? 'hidden' : 'block'"
       aria-live="polite"
     >
       <template v-if="active">
