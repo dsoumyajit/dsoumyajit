@@ -31,7 +31,7 @@ Next chunk preview: <id> — <title>, what it will add.
 The owner is learning from these reports; assume a smart reader who has not seen the code.
 
 ## Branching and commits
-The repo's default branch is `master` (`main` also exists and is not used for this work). Work happens on `v2`, an orphan branch that shares no history with `master`; how `v2` reaches `master` is an open question (see progress.md). Protect the release branch after the first deploy; work on `chunk/<id>` branches or commit directly to `v2` before deploy, as the owner prefers. Conventional, small commits.
+The repo's default branch is `main`: it holds the current live site, and its `deploy.yml` publishes to GitHub Pages (dsoumyajit.in) on every push to `main`. Never push to `main` without the owner's explicit go-ahead. `master` is a 2022 legacy branch, not used. Work happens on `v2`, an orphan branch that shares no history with `main`; how `v2` reaches `main` is an open question (see progress.md). Protect the release branch after the first deploy; work on `chunk/<id>` branches or commit directly to `v2` before deploy, as the owner prefers. Conventional, small commits.
 
 ## Honesty rules
 Do not mark a chunk done if verification failed. Do not paraphrase failing output as success. If you could not run something, say exactly what and why. If you disagree with a spec, say so before building.
