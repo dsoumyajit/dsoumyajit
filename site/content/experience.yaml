@@ -1,0 +1,93 @@
+# Source: docs/resume.md (Experience). Bullets copied exactly; **bold** in the resume
+# is stored as `emphasis` (substrings of the text). The Oct 2025 overlap is intentional.
+roles:
+  - id: product-engineer
+    title: 'Product Engineer'
+    org: DeltaX
+    location: Bengaluru, Karnataka
+    start: '2025-10'
+    end: present
+    stats: [new-platform-support, onboarding-time, site-launch]
+    bullets:
+      - text: 'Own end-to-end feature delivery across frontend, backend, APIs and deployment.'
+        emphasis: ['end-to-end feature delivery']
+      - text: "Integrated the platform with the company's in-house ad server to deliver ads at scale and execute campaigns."
+      - text: 'Developed an MCP server for campaign launcher integrations, starting with the 3 most-used platforms (Meta, Google, DV360) and extending it to all platforms the core platform supports, defining the tools and capabilities that AI clients use.'
+        emphasis: ['MCP server', '3 most-used platforms']
+      - text: 'Co-designed schema-driven APIs that decouple integrations from the UI, cutting the time to add support for a new platform from weeks to days.'
+        emphasis: ['schema-driven APIs', 'from weeks to days']
+      - text: 'Own the Meta integration and guide associates on other major advertising platforms (Google, LinkedIn, Reddit, Pinterest and more), keeping integrations aligned with evolving client requirements.'
+      - text: 'Enhanced an in-house, template-based site generator that lets users launch new SEO-optimized sites in minutes.'
+        emphasis: ['site generator']
+      - text: 'Manage deployments and CI/CD pipelines using Docker, Kamal, Jenkins and AWS, and integrate services with the in-house identity provider (IDP) server.'
+      - text: 'Mentor associates in the team through regular code reviews and guidance.'
+      - text: 'Created an onboarding tool for the engineering team that automates development environment setup, getting new joiners fully set up within a day with minimal help from seniors, with each step kept transparent so developers understand what happens behind the scenes.'
+        emphasis: ['onboarding tool', 'within a day']
+  - id: associate-product-engineer
+    title: 'Associate Product Engineer'
+    org: DeltaX
+    location: Bengaluru, Karnataka
+    start: '2023-07'
+    end: '2025-10'
+    stats: [build-time, bundle-size, legacy-modules, token-lifespan]
+    bullets:
+      - text: 'Re-architected the platform build process, cutting build times by ~80% (30–40 min to 5–10 min) and speeding up development and releases.'
+        emphasis: ['cutting build times by ~80%']
+      - text: 'Identified and fixed major cross-site scripting (XSS) vulnerabilities across the platform, significantly strengthening its security.'
+        emphasis: ['cross-site scripting (XSS) vulnerabilities']
+      - text: 'Optimized external embed token usage, doubling the lifespan (2 to 4 months) and cutting the cost of generating unnecessary tokens.'
+        emphasis: ['doubling the lifespan']
+      - text: 'Modernized ~100 legacy .NET MVC and Knockout.js frontend modules into Vue.js single-page applications with reusable, test-driven components, cutting bundle size from 30–40 MB to KBs through code splitting that loads only the modules required.'
+        emphasis: ['~100 legacy', 'from 30–40 MB to KBs']
+      - text: 'Implemented and maintained API integrations with advertising platforms such as Meta, Google and Moloco for seamless campaign and ad exports.'
+      - text: 'Built and maintained scalable .NET services (hosted on IIS) and shared internal NuGet packages, and automated deployments with Jenkins and Bitbucket.'
+      - text: 'Set up internal monitoring tools with automated alerts and metrics for faster issue detection.'
+      - text: 'Contributed to a technology partner team for a major streaming platform, developing and optimizing its ads landing platform.'
+  - id: associate-intern
+    title: 'Associate Product Engineer Intern'
+    org: DeltaX
+    location: Remote
+    start: '2023-01'
+    end: '2023-06'
+    bullets:
+      - text: 'Completed a full-stack training program (.NET Core, SQL Server, Dapper, Entity Framework, Vue.js, CI/CD); developed CRUD apps and REST APIs, then converted to a full-time role.'
+  - id: nagarro-intern
+    title: 'Web Development Intern'
+    org: Nagarro
+    location: Remote
+    start: '2022-07'
+    end: '2022-08'
+    bullets:
+      - text: 'Delivered frontend projects with React.js, REST APIs and MongoDB, plus a centralized project showcase portal.'
+
+# Impact strip (docs/04). Every part of `value` (split on →) appears in a bullet of
+# the `source` role; checked by tests/unit/experience.test.ts.
+stats:
+  - id: build-time
+    value: '~80%'
+    label: build time cut
+    source: associate-product-engineer
+  - id: bundle-size
+    value: 30–40 MB → KBs
+    label: bundle size
+    source: associate-product-engineer
+  - id: new-platform-support
+    value: weeks → days
+    label: new-platform support
+    source: product-engineer
+  - id: legacy-modules
+    value: '~100'
+    label: legacy modules modernized
+    source: associate-product-engineer
+  - id: onboarding-time
+    value: within a day
+    label: new-joiner onboarding
+    source: product-engineer
+  - id: token-lifespan
+    value: 2 to 4 months
+    label: embed token lifespan (doubled)
+    source: associate-product-engineer
+  - id: site-launch
+    value: in minutes
+    label: to launch a new SEO-optimized site
+    source: product-engineer
