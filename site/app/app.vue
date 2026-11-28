@@ -8,9 +8,11 @@ useHead({
 </script>
 
 <template>
-  <main>
+  <main class="min-h-screen bg-bg p-8 text-ink">
     <NuxtRouteAnnouncer />
-    <h1>Soumyajit Das</h1>
-    <p>Product Engineer | C#/.NET, Vue.js, Ad-Tech Platforms</p>
+    <div class="max-w-xl rounded-lg border-l-4 border-accent bg-surface p-6">
+      <h1 class="text-3xl font-semibold">Soumyajit Das</h1>
+      <p class="mt-2 text-muted">Product Engineer | C#/.NET, Vue.js, Ad-Tech Platforms</p>
+    </div>
   </main>
 </template>

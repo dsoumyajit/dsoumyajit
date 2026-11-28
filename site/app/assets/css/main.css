@@ -1,0 +1,68 @@
+@import 'tailwindcss';
+
+/*
+ * Theme tokens (docs/04-design-spec.md). One set per day-part; `day` is the
+ * default. <html data-daypart="dawn|day|dusk|night"> switches the theme
+ * (set before first paint in W1.4).
+ *
+ * Text pairs (must meet WCAG AA 4.5:1, checked in W1.3): ink, muted and
+ * accent on bg and surface. `glow` is decorative only: never text, never the
+ * only signal (D15).
+ */
+:root,
+[data-daypart='day'] {
+  --bg: #faf7f2;
+  --surface: #ffffff;
+  --ink: #111111;
+  --muted: #5b6470;
+  --accent: #0f766e;
+  --glow: #99f6e4;
+  color-scheme: light;
+}
+
+[data-daypart='dawn'] {
+  --bg: #fff4ec;
+  --surface: #ffffff;
+  --ink: #1f2937;
+  --muted: #636b78;
+  --accent: #0f766e;
+  --glow: #f59e7b;
+  color-scheme: light;
+}
+
+[data-daypart='dusk'] {
+  --bg: #1e1b3a;
+  --surface: #28244b;
+  --ink: #f3efff;
+  --muted: #b7b0d9;
+  --accent: #2dd4bf;
+  --glow: #f6b26b;
+  color-scheme: dark;
+}
+
+[data-daypart='night'] {
+  --bg: #0b1020;
+  --surface: #121a30;
+  --ink: #eaf0ff;
+  --muted: #94a3c4;
+  --accent: #2dd4bf;
+  --glow: #38bdf8;
+  color-scheme: dark;
+}
+
+/*
+ * Tailwind mapping: bg-bg, bg-surface, text-ink, text-muted, text-accent,
+ * border-accent, bg-glow, … `inline` makes each class use the variable
+ * directly, so it follows the active theme.
+ * Tailwind's default palette (red-500 etc.) is removed so only theme colours
+ * can be used; that keeps every colour pair covered by the contrast test.
+ */
+@theme inline {
+  --color-*: initial;
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-accent: var(--accent);
+  --color-glow: var(--glow);
+}
