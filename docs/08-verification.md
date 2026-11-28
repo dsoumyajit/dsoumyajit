@@ -23,4 +23,4 @@ The chunk report must paste actual command output. Reviewer (owner) can re-run t
 For milestone ends, a second agent (different vendor if possible) may review `git diff` against the specs and list mismatches. Never let the building agent be the only checker for important milestones.
 
 ## Visual check
-Agent captures screenshots (desktop + mobile, light + night themes) with Playwright into `docs/screens/` for owner review at W3, W4, W6 ends.
+Agent captures full-page screenshots (desktop + mobile, light + night themes) into `docs/screens/` for owner review at W3, W4, W6 ends. The folder is git-ignored (D27): screenshots are regenerated from any commit, so they are not stored in the repo.

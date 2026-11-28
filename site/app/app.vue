@@ -51,6 +51,7 @@ const year = new Date().getFullYear()
       <ExperienceTimeline :roles="experience.roles" />
       <SkillsSection :groups="skills.groups" />
       <EducationSection :education="education.education" />
+      <ContactSection :profile="profile" />
     </main>
 
     <footer class="border-t border-muted/30">
