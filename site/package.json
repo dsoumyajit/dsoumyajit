@@ -16,7 +16,8 @@
     "typecheck": "nuxt typecheck",
     "test": "vitest run",
     "verify": "pnpm lint && pnpm format:check && pnpm typecheck && pnpm validate && pnpm test && pnpm generate",
-    "validate": "node scripts/validate-content.ts"
+    "validate": "node scripts/validate-content.ts",
+    "make-link": "node scripts/make-link.ts"
   },
   "prettier": {
     "semi": false,

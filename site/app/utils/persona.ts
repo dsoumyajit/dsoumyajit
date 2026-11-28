@@ -1,7 +1,7 @@
 // Personalization rules (docs/05). Pure functions, so they're unit-tested; the UI
 // (W5.2+) only wires them up. Personas greet, reorder the quick-nav and highlight;
 // they never add, hide or change facts.
-import { PERSONA_IDS, type PersonaId } from '../../schema/ids'
+import { PERSONA_IDS, type PersonaId } from '../../schema/ids.ts'
 
 export const DEFAULT_PERSONA: PersonaId = 'explorer'
 /** localStorage key (docs/05). Holds only the chosen persona. */
