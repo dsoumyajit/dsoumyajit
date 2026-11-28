@@ -13,7 +13,9 @@
     "lint:fix": "eslint . --fix",
     "format": "prettier --write . '!pnpm-lock.yaml'",
     "format:check": "prettier --check . '!pnpm-lock.yaml'",
-    "typecheck": "nuxt typecheck"
+    "typecheck": "nuxt typecheck",
+    "test": "vitest run",
+    "verify": "pnpm lint && pnpm format:check && pnpm typecheck && pnpm test && pnpm generate"
   },
   "prettier": {
     "semi": false,
@@ -30,6 +32,7 @@
     "eslint": "^10.15.0",
     "prettier": "^3.10.1",
     "typescript": "^6.0.3",
+    "vitest": "^5.1.2",
     "vue-tsc": "^3.3.14"
   }
 }
