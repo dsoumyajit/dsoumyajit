@@ -2,6 +2,11 @@
 # Node major pinned to 26 (owner decision D18); bump deliberately.
 FROM node:26-slim
 
+# Apply Debian security updates the base image doesn't include yet.
+RUN apt-get update \
+  && apt-get upgrade -y --no-install-recommends \
+  && rm -rf /var/lib/apt/lists/*
+
 # pnpm comes from corepack, at the exact version in package.json "packageManager".
 # Node 25+ no longer bundles corepack, so install a pinned copy from npm.
 ENV COREPACK_ENABLE_DOWNLOAD_PROMPT=0
@@ -18,4 +23,6 @@ COPY . .
 # Listen on all interfaces so the dev server is reachable from the host.
 ENV HOST=0.0.0.0 PORT=3000
 EXPOSE 3000
-CMD ["pnpm", "dev"]
+# Sync node_modules (a named volume in compose) with the lockfile on every
+# start, so it never goes stale after a dependency change. ~1s when up to date.
+CMD ["sh", "-c", "pnpm install --frozen-lockfile && pnpm dev"]

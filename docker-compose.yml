@@ -4,7 +4,9 @@ services:
   web:
     build: ./site
     ports:
-      - "3000:3000"
+      # Bound to localhost only: the dev server has no auth, so other devices
+      # on the network must not reach it.
+      - "127.0.0.1:3000:3000"
     environment:
       HOST: 0.0.0.0
     volumes:
