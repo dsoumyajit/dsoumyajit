@@ -3,4 +3,9 @@
 // `nuxt prepare`. Formatting is left to Prettier.
 import withNuxt from './.nuxt/eslint.config.mjs'
 
-export default withNuxt()
+export default withNuxt({
+  rules: {
+    // Formatting rule that contradicts Prettier (which always writes <img ... />).
+    'vue/html-self-closing': 'off',
+  },
+})

@@ -40,13 +40,7 @@ const year = new Date().getFullYear()
 
     <!-- tabindex=-1 lets the skip link move focus here, not just scroll. -->
     <main id="main" tabindex="-1" class="mx-auto w-full max-w-5xl flex-1 px-6 py-12">
-      <div class="max-w-xl rounded-lg border-l-4 border-accent bg-surface p-6">
-        <p class="font-mono text-xs tracking-widest text-muted uppercase">
-          {{ profile.location }}
-        </p>
-        <h1 class="mt-2 font-display text-5xl">{{ profile.name }}</h1>
-        <p class="mt-2 font-medium">{{ profile.headline }}</p>
-      </div>
+      <HeroSection :profile="profile" />
     </main>
 
     <footer class="border-t border-muted/30">
