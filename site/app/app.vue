@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { SECTION_IDS } from '../schema/ids'
 import { daypartScript } from '~/utils/daypart'
 
 // All facts come from site/content/*.yaml via the content route (W3.1a).
@@ -7,9 +8,14 @@ if (error.value || !content.value) {
   // Fails `nuxt generate` loudly instead of publishing an empty page.
   throw createError({ statusCode: 500, statusMessage: 'Content failed to load', fatal: true })
 }
-const { profile, experience, skills, education, architecture, personas } = content.value
-// Default persona until the picker and personal links arrive (W5).
-const persona = personas.personas.find((p) => p.id === 'explorer')!
+const { profile, experience, skills, education, projects, architecture, personas } = content.value
+
+// Active persona (docs/05): explorer in the static HTML, resolved in the browser.
+const { persona: personaId, resolve, choose } = usePersona()
+onMounted(resolve)
+const persona = computed(() => personas.personas.find((p) => p.id === personaId.value)!)
+// Sections actually on the page (projects is hidden while empty, docs/01).
+const sections = SECTION_IDS.filter((id) => id !== 'projects' || projects.projects.length > 0)
 
 useHead({
   htmlAttrs: { lang: 'en' },
@@ -43,12 +49,21 @@ const year = new Date().getFullYear()
     <!-- tabindex=-1 lets the skip link move focus here, not just scroll. -->
     <main id="main" tabindex="-1" class="mx-auto w-full max-w-5xl flex-1 px-6 py-12">
       <HeroSection :profile="profile" />
+      <PersonaBar
+        :personas="personas.personas"
+        :active="persona"
+        :sections="sections"
+        @choose="choose"
+      />
+      <!-- :key re-renders these when the persona changes (new highlights / new tour). -->
       <ImpactStrip
+        :key="`impact-${persona.id}`"
         :stats="experience.stats"
         :roles="experience.roles"
         :highlight="persona.highlight"
       />
       <FlightPathMap
+        :key="`map-${persona.id}`"
         :map="architecture"
         :roles="experience.roles"
         :tour="architecture.tours[persona.id]"
