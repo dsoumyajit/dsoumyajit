@@ -18,7 +18,8 @@
     "verify": "pnpm lint && pnpm format:check && pnpm typecheck && pnpm validate && pnpm test && pnpm generate",
     "validate": "node scripts/validate-content.ts",
     "make-link": "node scripts/make-link.ts",
-    "e2e": "playwright test"
+    "e2e": "playwright test",
+    "lighthouse": "nuxt generate && CHROME_PATH=${CHROME_PATH:-$(ls -d /ms-playwright/chromium-*/chrome-linux*/chrome | head -1)} lhci autorun"
   },
   "prettier": {
     "semi": false,
@@ -36,6 +37,7 @@
   },
   "devDependencies": {
     "@axe-core/playwright": "^4.14.1",
+    "@lhci/cli": "^0.16.1",
     "@nuxt/eslint": "^1.17.0",
     "@playwright/test": "1.65.1",
     "@tailwindcss/vite": "^4.3.5",

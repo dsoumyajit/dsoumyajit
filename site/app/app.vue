@@ -2,6 +2,10 @@
 import { SECTION_IDS } from '../schema/ids'
 import { daypartScript } from '~/utils/daypart'
 import { introScript } from '~/utils/intro'
+// Font files for preloading (hashed URLs from the build), so text doesn't re-wrap when
+// fonts arrive after first paint (layout shift, W7.2).
+import sansFont from '@fontsource-variable/instrument-sans/files/instrument-sans-latin-wght-normal.woff2?url'
+import serifFont from '@fontsource/instrument-serif/files/instrument-serif-latin-400-normal.woff2?url'
 import { greetingFor } from '~/utils/persona'
 
 // All facts come from site/content/*.yaml via the content route (W3.1a).
@@ -32,6 +36,15 @@ useReveal()
 useHead({
   htmlAttrs: { lang: 'en' },
   title: profile.name,
+  // First sentence of the summary: facts only (W7.2; full SEO meta comes in W8.1/S2).
+  meta: [{ name: 'description', content: profile.summary.split(/(?<=\.)\s/)[0] }],
+  link: [sansFont, serifFont].map((href) => ({
+    rel: 'preload',
+    as: 'font',
+    type: 'font/woff2',
+    href,
+    crossorigin: '',
+  })),
   // Before first paint: day-part theme (W1.4) and whether the intro plays (W6.1a).
   script: [
     { innerHTML: daypartScript, tagPriority: 'critical' },
