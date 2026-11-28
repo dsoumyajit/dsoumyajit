@@ -18,7 +18,7 @@ Each line is one chunk (split further if >200 lines). Specs in parentheses.
 - W2.1 Zod schemas + types (03)
 - W2.2 `profile.yaml`, `skills.yaml`, `education.yaml` from resume.md (03)
 - W2.3 `experience.yaml` (all 4 roles, exact resume facts) (03)
-- W2.4 `architecture.yaml`, `personas.yaml`, `themes.yaml` (03)
+- W2.4 `architecture.yaml`, `personas.yaml`; remove the themes schema (no themes.yaml, D22) (03)
 - W2.5 Content validator script + failing-case tests (incl. phone regex) (03)
 **W3 Static sections**
 - W3.1 Hero (static, no animation) incl. optional photo slot (04)

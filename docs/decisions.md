@@ -21,3 +21,4 @@
 - D19 W0.3 split into W0.3a (ESLint + Prettier) and W0.3b (Vitest + `pnpm verify`) to stay within 3 files. pnpm minimumReleaseAge protection stays on with no exceptions; eslint pinned at ^10.15.0 because 10.16.0 was too new.
 - D20 Fonts: option A — Instrument Serif (display), Instrument Sans Variable (text, default), IBM Plex Mono (labels), self-hosted via Fontsource packages; stat numbers use the sans face (serif "1" looks like "l").
 - D21 zod is a dev dependency (build-time content validation only); content schemas live in `site/schema/content.ts` with one schema per content file (`contentFiles`). Cross-file checks belong to W2.5.
+- D22 No themes.yaml: theme colours live only in `site/app/assets/css/main.css` (contrast-tested by W1.3), so there is no second copy to drift. The themes schema is removed in W2.4.

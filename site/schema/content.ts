@@ -1,7 +1,6 @@
 // Content schemas (docs/03-content-model.md). Every fact the site shows lives in
 // site/content/*.yaml and must pass these checks at build time. Checks that span
 // several files (role ids used by the map, phone-number scan) come in W2.5.
-// Map, personas, themes and changelog schemas: W2.1b.
 import { z } from 'zod'
 
 // Shared building blocks
@@ -10,6 +9,8 @@ const text = z.string().trim().min(1)
 const id = z.string().regex(/^[a-z0-9]+(-[a-z0-9]+)*$/, 'must be kebab-case')
 const httpsUrl = z.url({ protocol: /^https$/, message: 'must be an https:// URL' })
 const yearMonth = z.string().regex(/^\d{4}-(0[1-9]|1[0-2])$/, 'must be YYYY-MM')
+const hex = z.string().regex(/^#[0-9a-fA-F]{6}$/, 'must be #rrggbb')
+const percent = z.number().min(0).max(100)
 
 /** Fails when two items share an id. */
 function uniqueIds<T extends { id: string }>(items: T[], ctx: z.RefinementCtx) {
@@ -22,6 +23,10 @@ function uniqueIds<T extends { id: string }>(items: T[], ctx: z.RefinementCtx) {
 }
 const listOf = <T extends z.ZodType<{ id: string }>>(item: T) =>
   z.array(item).superRefine(uniqueIds)
+
+export const PERSONA_IDS = ['recruiter', 'hiring', 'engineer', 'explorer'] as const
+export const THEME_IDS = ['dawn', 'day', 'dusk', 'night'] as const
+export const personaId = z.enum(PERSONA_IDS)
 
 // Types (strict: an unknown key, e.g. a typo, is an error)
 export const profileSchema = z.strictObject({
@@ -83,7 +88,59 @@ export const projectSchema = z.strictObject({
   body: text.optional(),
 })
 
-// One schema per file in site/content/ (more files added in W2.1b)
+export const mapNodeSchema = z.strictObject({
+  id,
+  label: text,
+  layer: z.enum(['client', 'api', 'integration', 'delivery', 'data', 'ai']),
+  involvement: z.enum(['owned', 'contributed', 'context']),
+  x: percent,
+  y: percent,
+  blurb: text,
+  roleIds: z.array(id).min(1),
+})
+
+export const architectureMapSchema = z
+  .strictObject({
+    nodes: listOf(mapNodeSchema).min(1),
+    edges: z.array(z.strictObject({ from: id, to: id })),
+    tours: z.record(personaId, z.array(id)),
+  })
+  .superRefine((map, ctx) => {
+    const known = new Set(map.nodes.map((n) => n.id))
+    const check = (nodeId: string, path: (string | number)[]) => {
+      if (!known.has(nodeId))
+        ctx.addIssue({ code: 'custom', path, message: `unknown node id "${nodeId}"` })
+    }
+    map.edges.forEach((e, i) => {
+      check(e.from, ['edges', i, 'from'])
+      check(e.to, ['edges', i, 'to'])
+    })
+    for (const [persona, ids] of Object.entries(map.tours)) {
+      ids.forEach((nodeId, i) => check(nodeId, ['tours', persona, i]))
+    }
+  })
+
+export const personaSchema = z.strictObject({
+  id: personaId,
+  label: text,
+  greeting: text,
+  sectionOrder: z.array(id).min(1), // "Start here" quick-nav order only (D14)
+  highlight: z.array(id),
+})
+
+export const themePaletteSchema = z.strictObject({
+  id: z.enum(THEME_IDS),
+  bg: hex,
+  surface: hex,
+  ink: hex,
+  muted: hex,
+  accent: hex,
+  glow: hex,
+})
+
+export const changelogEntrySchema = z.strictObject({ date: z.iso.date(), text })
+
+// One schema per file in site/content/
 export const contentFiles = {
   'profile.yaml': profileSchema,
   'experience.yaml': z.strictObject({
@@ -93,6 +150,10 @@ export const contentFiles = {
   'skills.yaml': z.strictObject({ groups: listOf(skillGroupSchema).min(1) }),
   'education.yaml': z.strictObject({ education: listOf(educationSchema).min(1) }),
   'projects.yaml': z.strictObject({ projects: listOf(projectSchema) }), // may be empty (docs/01)
+  'architecture.yaml': architectureMapSchema,
+  'personas.yaml': z.strictObject({ personas: listOf(personaSchema).length(PERSONA_IDS.length) }),
+  'themes.yaml': z.strictObject({ themes: listOf(themePaletteSchema).length(THEME_IDS.length) }),
+  'changelog.yaml': z.strictObject({ entries: z.array(changelogEntrySchema) }),
 } as const
 
 export type Profile = z.infer<typeof profileSchema>
@@ -102,3 +163,9 @@ export type ImpactStat = z.infer<typeof impactStatSchema>
 export type Education = z.infer<typeof educationSchema>
 export type SkillGroup = z.infer<typeof skillGroupSchema>
 export type Project = z.infer<typeof projectSchema>
+export type MapNode = z.infer<typeof mapNodeSchema>
+export type ArchitectureMap = z.infer<typeof architectureMapSchema>
+export type Persona = z.infer<typeof personaSchema>
+export type PersonaId = z.infer<typeof personaId>
+export type ThemePalette = z.infer<typeof themePaletteSchema>
+export type ChangelogEntry = z.infer<typeof changelogEntrySchema>
