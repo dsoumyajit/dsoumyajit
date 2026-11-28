@@ -1,0 +1,122 @@
+# Flight-path map (docs/03, docs/04). Generic names only (confidentiality; owner reviews
+# labels before publishing). Every blurb sentence is copied word for word from a bullet
+# of one of the node's roleIds (checked by tests/unit/architecture.test.ts).
+# x/y are positions on a 0–100 grid; the map component (W4) may scale them.
+nodes:
+  - id: mcp-server
+    label: MCP server
+    layer: ai
+    involvement: owned
+    x: 15
+    y: 15
+    roleIds: [product-engineer]
+    blurb: >-
+      Developed an MCP server for campaign launcher integrations, starting with the 3
+      most-used platforms (Meta, Google, DV360) and extending it to all platforms the core
+      platform supports, defining the tools and capabilities that AI clients use.
+  - id: campaign-launcher
+    label: Campaign launcher
+    layer: client
+    involvement: contributed
+    x: 45
+    y: 15
+    roleIds: [product-engineer]
+    blurb: Own end-to-end feature delivery across frontend, backend, APIs and deployment.
+  - id: site-generator
+    label: Site generator
+    layer: client
+    involvement: contributed
+    x: 80
+    y: 15
+    roleIds: [product-engineer]
+    blurb: >-
+      Enhanced an in-house, template-based site generator that lets users launch new
+      SEO-optimized sites in minutes.
+  - id: schema-driven-api
+    label: Schema-driven API
+    layer: api
+    involvement: contributed
+    x: 45
+    y: 45
+    roleIds: [product-engineer]
+    blurb: >-
+      Co-designed schema-driven APIs that decouple integrations from the UI, cutting the
+      time to add support for a new platform from weeks to days.
+  - id: build-deploy
+    label: Build and deploy pipeline
+    layer: delivery
+    involvement: owned
+    x: 15
+    y: 45
+    roleIds: [associate-product-engineer, product-engineer]
+    blurb: >-
+      Re-architected the platform build process, cutting build times by ~80% (30–40 min to
+      5–10 min) and speeding up development and releases. Manage deployments and CI/CD
+      pipelines using Docker, Kamal, Jenkins and AWS, and integrate services with the
+      in-house identity provider (IDP) server.
+  - id: ad-server
+    label: Ad server
+    layer: delivery
+    involvement: contributed
+    x: 80
+    y: 45
+    roleIds: [product-engineer]
+    blurb: >-
+      Integrated the platform with the company's in-house ad server to deliver ads at scale
+      and execute campaigns.
+  - id: monitoring
+    label: Monitoring and alerts
+    layer: data
+    involvement: contributed
+    x: 15
+    y: 80
+    roleIds: [associate-product-engineer]
+    blurb: >-
+      Set up internal monitoring tools with automated alerts and metrics for faster issue
+      detection.
+  - id: platform-integrations
+    label: Platform integrations
+    layer: integration
+    involvement: owned
+    x: 45
+    y: 80
+    roleIds: [product-engineer, associate-product-engineer]
+    blurb: >-
+      Own the Meta integration and guide associates on other major advertising platforms
+      (Google, LinkedIn, Reddit, Pinterest and more), keeping integrations aligned with
+      evolving client requirements. Implemented and maintained API integrations with
+      advertising platforms such as Meta, Google and Moloco for seamless campaign and ad
+      exports.
+
+# Each edge is stated by a bullet: the MCP server is "for campaign launcher
+# integrations"; the APIs "decouple integrations from the UI"; the platform was
+# "integrated … with the in-house ad server"; the "platform build process".
+edges:
+  - { from: mcp-server, to: campaign-launcher }
+  - { from: campaign-launcher, to: schema-driven-api }
+  - { from: schema-driven-api, to: platform-integrations }
+  - { from: campaign-launcher, to: ad-server }
+  - { from: build-deploy, to: campaign-launcher }
+
+# Guided tour order per persona (docs/05).
+tours:
+  recruiter: [build-deploy, mcp-server, schema-driven-api, platform-integrations]
+  hiring: [mcp-server, platform-integrations, build-deploy, schema-driven-api, ad-server]
+  engineer:
+    - campaign-launcher
+    - schema-driven-api
+    - platform-integrations
+    - mcp-server
+    - ad-server
+    - build-deploy
+    - monitoring
+    - site-generator
+  explorer:
+    - campaign-launcher
+    - mcp-server
+    - schema-driven-api
+    - platform-integrations
+    - ad-server
+    - site-generator
+    - build-deploy
+    - monitoring

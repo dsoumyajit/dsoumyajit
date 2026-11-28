@@ -27,8 +27,8 @@ Removed from the earlier blueprint: any `Company` list (see 05; personal links a
 `product-engineer`, `associate-product-engineer`, `associate-intern`, `nagarro-intern`.
 
 ## Architecture map nodes (generic names only)
-Campaign launcher (client, contributed) · Schema-driven API (api, contributed — co-designed) · Platform integrations (integration, owned; the blurb says he owns the Meta integration and guides associates on the other platforms) · Ad server (delivery, contributed — integration with in-house ad server) · MCP server (ai, owned) · Build and deploy pipeline (delivery, owned) · Site generator (client, contributed — enhanced) · Reporting and tracking (data, context).
-Each node's blurb must restate only resume facts. Owner reviews labels for confidentiality before publish.
+Campaign launcher (client, contributed) · Schema-driven API (api, contributed — co-designed) · Platform integrations (integration, owned; the blurb says he owns the Meta integration and guides associates on the other platforms) · Ad server (delivery, contributed — integration with in-house ad server) · MCP server (ai, owned) · Build and deploy pipeline (delivery, owned) · Site generator (client, contributed — enhanced) · Monitoring and alerts (data, contributed; replaces "Reporting and tracking", which had no resume facts, D25).
+Each node's blurb must restate only resume facts: every sentence is copied word for word from a bullet of one of the node's roles (tested). Owner reviews labels for confidentiality before publish.
 
 ## Validation rules
 Zod rejects: unknown ids in edges/tours, missing blurbs, dates out of order, phone-number-like strings anywhere in content (regex check), URLs not https.
