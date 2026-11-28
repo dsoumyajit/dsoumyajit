@@ -68,6 +68,20 @@
 }
 
 /*
+ * Visible keyboard focus everywhere (docs/04 a11y). Accent is >= 5:1 on every
+ * theme background (W1.3), well above the 3:1 needed for focus indicators.
+ * :focus-visible shows it for keyboard use, not for mouse clicks.
+ */
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+/* The skip-link target receives focus programmatically; no ring around all of main. */
+main:focus {
+  outline: none;
+}
+
+/*
  * Fonts (W1.2, option A; files loaded in nuxt.config.ts). Classes:
  * font-display (name, headings), font-sans (body, default), font-mono (labels).
  * Instrument Serif's "1" looks like "l", so numbers (stats) use font-sans, not
