@@ -1,0 +1,61 @@
+# Source: docs/resume.md (Skills). Group labels and items exactly as written there.
+groups:
+  - id: languages
+    label: Languages
+    items: [C#, TypeScript, JavaScript]
+  - id: backend-apis
+    label: Backend and APIs
+    items:
+      - .NET Core
+      - .NET Framework
+      - ASP.NET MVC
+      - REST APIs
+      - API design
+      - LINQ
+      - Dapper
+      - Entity Framework
+      - Node.js
+  - id: frontend
+    label: Frontend
+    items: [Vue.js, React.js, HTML, CSS, Tailwind CSS, Vuetify, Bootstrap]
+  - id: databases
+    label: Databases
+    items:
+      - SQL Server
+      - SQL (queries, stored procedures)
+      - Redis
+  - id: cloud-devops
+    label: Cloud and DevOps
+    items:
+      - AWS (Route 53, CloudFront)
+      - Docker
+      - Kamal
+      - Jenkins
+      - CI/CD
+      - IIS
+      - Git
+      - Bitbucket
+      - NuGet
+  - id: integrations-ai
+    label: Integrations and AI
+    items:
+      - Meta Ads API
+      - Google Ads API
+      - LinkedIn
+      - Pinterest
+      - Reddit
+      - Moloco
+      - MCP servers
+      - AI integration
+  - id: testing-security
+    label: Testing and security
+    items: [Vitest, SpecFlow, Burp Suite, Chrome DevTools, XSS mitigation]
+  - id: practices
+    label: Practices
+    items:
+      - Agile/Scrum
+      - Jira
+      - code reviews
+      - OOP
+      - Service-Repository pattern
+      - technical mentoring

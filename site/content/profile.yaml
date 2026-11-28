@@ -1,0 +1,16 @@
+# Source: docs/resume.md (header and Summary). Copy facts exactly; never invent.
+# No phone number, ever (public repo, D9). resumeUrl/imageUrl: not decided yet (D9, D10).
+name: Soumyajit Das
+headline: Product Engineer | C#/.NET, Vue.js, Ad-Tech Platforms
+location: Bangalore, Karnataka
+email: hello@dsoumyajit.in
+links:
+  linkedin: https://linkedin.com/in/dsoumyajit/
+  github: https://github.com/dsoumyajit
+  site: https://dsoumyajit.in/
+summary: >-
+  Full-stack developer with 3.5+ years of experience delivering backend services and
+  frontend features for an ad-tech platform, using C#/.NET, Vue.js, SQL Server and Redis.
+  Takes features from API design and ad platform integrations through UI, deployment and
+  monitoring. Strong in performance, security and developer productivity; mentors interns
+  and freshers.

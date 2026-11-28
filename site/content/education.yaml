@@ -1,0 +1,8 @@
+# Source: docs/resume.md (Education).
+education:
+  - id: btech-it
+    degree: B.Tech in Information Technology
+    institution: Asansol Engineering College
+    location: Asansol, West Bengal
+    start: 2019
+    end: 2023
