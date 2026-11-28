@@ -15,7 +15,8 @@
     "format:check": "prettier --check . '!pnpm-lock.yaml'",
     "typecheck": "nuxt typecheck",
     "test": "vitest run",
-    "verify": "pnpm lint && pnpm format:check && pnpm typecheck && pnpm test && pnpm generate"
+    "verify": "pnpm lint && pnpm format:check && pnpm typecheck && pnpm validate && pnpm test && pnpm generate",
+    "validate": "node scripts/validate-content.ts"
   },
   "prettier": {
     "semi": false,

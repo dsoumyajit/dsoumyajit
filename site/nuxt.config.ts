@@ -20,10 +20,10 @@ export default defineNuxtConfig({
   // Strict TypeScript (Nuxt's default, stated explicitly so it can't silently change).
   typescript: {
     strict: true,
-    // Unit tests and content schemas run in Node, so type-check them with the Node
+    // Unit tests, content schemas and scripts run in Node, so type-check them with the Node
     // config (by default Nuxt only covers app/ and server/). Paths are relative to .nuxt/.
     nodeTsConfig: {
-      include: ['../tests/**/*.ts', '../schema/**/*.ts'],
+      include: ['../tests/**/*.ts', '../schema/**/*.ts', '../scripts/**/*.ts'],
       // Node's built-in modules (node:fs, …) for tests and scripts (@types/node).
       compilerOptions: { types: ['node'] },
     },
