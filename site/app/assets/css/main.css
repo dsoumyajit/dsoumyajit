@@ -71,14 +71,18 @@
  * Visible keyboard focus everywhere (docs/04 a11y). Accent is >= 5:1 on every
  * theme background (W1.3), well above the 3:1 needed for focus indicators.
  * :focus-visible shows it for keyboard use, not for mouse clicks.
+ * In the base layer so a component can replace it with its own indicator
+ * (e.g. outline-none on the map's SVG nodes, which draw a rounded ring instead).
  */
-:focus-visible {
-  outline: 2px solid var(--accent);
-  outline-offset: 3px;
-}
-/* The skip-link target receives focus programmatically; no ring around all of main. */
-main:focus {
-  outline: none;
+@layer base {
+  :focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+  }
+  /* The skip-link target receives focus programmatically; no ring around all of main. */
+  main:focus {
+    outline: none;
+  }
 }
 
 /*
