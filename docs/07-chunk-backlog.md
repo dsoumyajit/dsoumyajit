@@ -46,7 +46,7 @@ Each line is one chunk (split further if >200 lines). Specs in parentheses.
 **W8 Release prep**
 - W8.1 Favicon/logo wiring, OG image generation, basic meta (09 basics)
 - W8.2 README of `site/` and update docs/progress.md
-- W8.3 Hosting decision + deploy chunk(s) (decided then; see decisions.md)
+- W8.3 Hosting decision + deploy chunk(s) (decided then; see decisions.md); switch `v2` to `main` per D23 (profile README first)
 → **Deploy stage 1.** Review live site before Phase 2.
 
 ## Phase 2 — SEO and discoverability (S) — see 09
