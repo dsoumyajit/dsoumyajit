@@ -28,7 +28,12 @@ export default defineNuxtConfig({
     // Unit tests, content schemas and scripts run in Node, so type-check them with the Node
     // config (by default Nuxt only covers app/ and server/). Paths are relative to .nuxt/.
     nodeTsConfig: {
-      include: ['../tests/**/*.ts', '../schema/**/*.ts', '../scripts/**/*.ts'],
+      include: [
+        '../tests/**/*.ts',
+        '../schema/**/*.ts',
+        '../scripts/**/*.ts',
+        '../playwright.config.ts',
+      ],
       // Node's built-in modules (node:fs, …) for tests and scripts (@types/node).
       compilerOptions: { types: ['node'] },
     },

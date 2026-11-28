@@ -19,5 +19,20 @@ services:
       # read-only, at the same relative path as in the repo (site/../docs).
       - ./docs:/docs:ro
 
+  # End-to-end tests (docs/02, docs/08): official Playwright image, browsers included.
+  # The version must match @playwright/test in site/package.json.
+  # Run: `docker compose run --rm e2e`
+  e2e:
+    image: mcr.microsoft.com/playwright:v1.65.1-noble
+    profiles: [e2e]
+    working_dir: /app
+    environment:
+      CI: ${CI:-}
+    volumes:
+      - ./site:/app
+      - node_modules:/app/node_modules
+      - ./docs:/docs:ro
+    command: ./node_modules/.bin/playwright test
+
 volumes:
   node_modules:

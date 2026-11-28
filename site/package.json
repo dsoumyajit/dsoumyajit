@@ -14,10 +14,11 @@
     "format": "prettier --write . '!pnpm-lock.yaml'",
     "format:check": "prettier --check . '!pnpm-lock.yaml'",
     "typecheck": "nuxt typecheck",
-    "test": "vitest run",
+    "test": "vitest run --dir tests/unit",
     "verify": "pnpm lint && pnpm format:check && pnpm typecheck && pnpm validate && pnpm test && pnpm generate",
     "validate": "node scripts/validate-content.ts",
-    "make-link": "node scripts/make-link.ts"
+    "make-link": "node scripts/make-link.ts",
+    "e2e": "playwright test"
   },
   "prettier": {
     "semi": false,
@@ -34,7 +35,9 @@
     "vue-router": "^5.4.0"
   },
   "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
     "@nuxt/eslint": "^1.17.0",
+    "@playwright/test": "1.65.1",
     "@tailwindcss/vite": "^4.3.5",
     "@types/node": "^26.6.11",
     "eslint": "^10.15.0",
