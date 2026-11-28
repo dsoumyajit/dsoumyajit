@@ -1,0 +1,36 @@
+# Weekly update PRs for the site's packages, the CI actions and the Docker base image.
+# Note: GitHub reads this file only from the default branch (`main`).
+version: 2
+updates:
+  - package-ecosystem: npm # also handles pnpm lockfiles
+    directory: /site
+    target-branch: v2
+    schedule:
+      interval: weekly
+    # Wait before proposing a new release, matching pnpm's minimum release age.
+    cooldown:
+      default-days: 3
+    groups:
+      # One PR for all minor/patch bumps; majors get their own PR.
+      minor-and-patch:
+        update-types: [minor, patch]
+
+  - package-ecosystem: github-actions
+    directory: /
+    target-branch: v2
+    schedule:
+      interval: weekly
+    cooldown:
+      default-days: 3
+
+  - package-ecosystem: docker
+    directory: /site
+    target-branch: v2
+    schedule:
+      interval: weekly
+    cooldown:
+      default-days: 3
+    # Node major is pinned on purpose (D18); only propose patch/minor image updates.
+    ignore:
+      - dependency-name: node
+        update-types: [version-update:semver-major]
