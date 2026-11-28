@@ -6,6 +6,8 @@
 export const INTRO_CLASS = 'intro'
 /** The overlay removes itself after this, even if the app's JS never loads. */
 export const INTRO_FAILSAFE_MS = 6000
+/** Set on <html> once the app runs the intro itself; the failsafe then stands down. */
+export const INTRO_APP_ATTR = 'data-intro-app'
 
 // Must stay self-contained (its source text is inlined into <head>). Skip works from
 // here, before Vue loads: any click on [data-intro-skip], or Escape.
@@ -15,7 +17,11 @@ export function startIntro(doc: Document, win: Window): boolean {
     const root = doc.documentElement
     const end = () => root.classList.remove('intro')
     root.classList.add('intro')
-    win.setTimeout(end, 6000)
+    // Failsafe for when the app never loads; once it does (data-intro-app), the app
+    // owns timing, so a later replay (W6.3b) isn't cut short by this timer.
+    win.setTimeout(() => {
+      if (!root.hasAttribute('data-intro-app')) end()
+    }, 6000)
     doc.addEventListener('click', (e) => {
       const target = e.target as Element | null
       if (target && target.closest && target.closest('[data-intro-skip]')) end()

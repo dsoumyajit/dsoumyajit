@@ -1,13 +1,15 @@
 import { afterEach, describe, expect, it, vi } from 'vitest'
-import { INTRO_CLASS, INTRO_FAILSAFE_MS, introScript } from '../../app/utils/intro'
+import { INTRO_APP_ATTR, INTRO_CLASS, INTRO_FAILSAFE_MS, introScript } from '../../app/utils/intro'
 
 // Runs the exact inline script text with a stand-in document and window.
 function run({ reducedMotion = false, matchMediaThrows = false } = {}) {
   const classes = new Set<string>()
+  const attrs = new Set<string>()
   const listeners: Record<string, (e: unknown) => void> = {}
   const doc = {
     documentElement: {
       classList: { add: (c: string) => classes.add(c), remove: (c: string) => classes.delete(c) },
+      hasAttribute: (a: string) => attrs.has(a),
     },
     addEventListener: (type: string, fn: (e: unknown) => void) => (listeners[type] = fn),
   }
@@ -26,6 +28,7 @@ function run({ reducedMotion = false, matchMediaThrows = false } = {}) {
     playing: () => classes.has(INTRO_CLASS),
     click: (onSkip: boolean) => listeners.click?.({ target: target(onSkip) }),
     key: (key: string) => listeners.keydown?.({ key }),
+    appTakesOver: () => attrs.add(INTRO_APP_ATTR),
   }
 }
 
@@ -40,6 +43,14 @@ describe('intro gate (inline <head> script)', () => {
     expect(intro.playing()).toBe(true)
     vi.advanceTimersByTime(1)
     expect(intro.playing()).toBe(false)
+  })
+
+  it('the failsafe stands down once the app owns the intro (replays are not cut short)', () => {
+    vi.useFakeTimers()
+    const intro = run()
+    intro.appTakesOver()
+    vi.advanceTimersByTime(INTRO_FAILSAFE_MS + 1000)
+    expect(intro.playing()).toBe(true) // the app's own timer ends it, not the failsafe
   })
 
   it('never plays when reduced motion is requested', () => {

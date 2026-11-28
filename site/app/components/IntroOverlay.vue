@@ -1,10 +1,12 @@
 <script setup lang="ts">
-import { INTRO_CLASS } from '~/utils/intro'
+import { INTRO_APP_ATTR, INTRO_CLASS } from '~/utils/intro'
+import { createSequenceMatcher } from '~/utils/konami'
 
 // Intro overlay (docs/04 §1, D4). Shown purely by CSS while <html> has the "intro"
 // class, which the <head> script sets before first paint (or never, for reduced
 // motion). Skip and Escape already work from that script; this component plays the
 // launch animation (GSAP, W6.1b), focuses Skip, and caps the length at ~4 s.
+// Surprise (W6.3b): typing ↑↑↓↓←→←→ B A replays the launch (not with reduced motion).
 const DURATION_MS = 4000 // backstop if the animation can't load
 const root = ref<HTMLElement>()
 const rocket = ref<SVGGElement>()
@@ -32,6 +34,8 @@ async function play() {
   const { gsap } = await import('gsap')
   if (!document.documentElement.classList.contains(INTRO_CLASS)) return // skipped already
   const dots = rocket.value!.querySelectorAll('circle')
+  // A replay starts from leftovers of the last run (faded overlay, moved rocket).
+  gsap.set([root.value!, rocket.value!, ...dots], { clearProps: 'all' })
   const say = (text: string) => () => {
     if (label.value) label.value.textContent = text
   }
@@ -48,17 +52,33 @@ async function play() {
   timeline = tl
 }
 
-onMounted(() => {
-  if (!document.documentElement.classList.contains(INTRO_CLASS)) return
+/** Runs the intro (the class is already set on first load; a replay sets it). */
+function launch() {
+  document.documentElement.classList.add(INTRO_CLASS)
   skip.value?.focus({ preventScroll: true })
+  clearTimeout(timer)
   timer = setTimeout(end, DURATION_MS)
   addEventListener('keydown', onKey)
   play().catch(() => {}) // animation failing to load must never block the page
+}
+
+const matches = createSequenceMatcher()
+const onSecret = (e: KeyboardEvent) => {
+  if (!matches(e.key)) return
+  const playing = document.documentElement.classList.contains(INTRO_CLASS)
+  if (!playing && !matchMedia('(prefers-reduced-motion: reduce)').matches) launch()
+}
+
+onMounted(() => {
+  document.documentElement.setAttribute(INTRO_APP_ATTR, '') // the app owns timing now
+  addEventListener('keydown', onSecret)
+  if (document.documentElement.classList.contains(INTRO_CLASS)) launch()
 })
 onBeforeUnmount(() => {
   timeline?.kill()
   clearTimeout(timer)
   removeEventListener('keydown', onKey)
+  removeEventListener('keydown', onSecret)
 })
 </script>
 
