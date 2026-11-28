@@ -1,9 +1,13 @@
 <script setup lang="ts">
+import { daypartScript } from '~/utils/daypart'
+
 // Placeholder page for W0.1. The text is copied exactly from docs/resume.md;
 // from W2 onward it comes from site/content/*.yaml.
 useHead({
   htmlAttrs: { lang: 'en' },
   title: 'Soumyajit Das',
+  // Day-part theme, set before first paint (W1.4).
+  script: [{ innerHTML: daypartScript, tagPriority: 'critical' }],
 })
 </script>
 
