@@ -1,4 +1,4 @@
-# Runs the same gate as every chunk: `pnpm verify` in site/.
+# Runs the full gate: `pnpm verify:full` in site/ (docs/08).
 # Separate from deploy.yml on `main` (the live site); this workflow never deploys.
 name: CI
 
@@ -19,7 +19,10 @@ concurrency:
 jobs:
   verify:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 25
+    # Official Playwright image: browsers for e2e and Lighthouse included (docs/02).
+    # Same Node major as the dev image (26, D18). Version must match @playwright/test.
+    container: mcr.microsoft.com/playwright:v1.65.1-noble
     defaults:
       run:
         working-directory: site
@@ -29,11 +32,6 @@ jobs:
         with:
           persist-credentials: false
 
-      # Same Node major as the Docker image (D18).
-      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
-        with:
-          node-version: 26
-
       # pnpm version comes from site/package.json "packageManager".
       - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
         with:
@@ -42,4 +40,6 @@ jobs:
           cache_dependency_path: site/pnpm-lock.yaml
 
       - run: pnpm install --frozen-lockfile
-      - run: pnpm verify
+      # lint, format, types, content, unit tests, build, JS budget + no-JS content,
+      # then e2e (Playwright + axe) and Lighthouse budgets (docs/08).
+      - run: pnpm verify:full
