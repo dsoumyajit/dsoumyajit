@@ -1,0 +1,18 @@
+# Dev environment. Start: `docker compose up web` → http://localhost:3000
+# Run any command inside it: `docker compose run --rm web pnpm <cmd>`
+services:
+  web:
+    build: ./site
+    ports:
+      - "3000:3000"
+    environment:
+      HOST: 0.0.0.0
+    volumes:
+      # Live source from the host, so edits show up without rebuilding.
+      - ./site:/app
+      # node_modules lives in a named volume, not the host folder: Linux
+      # packages (esbuild etc.) must not mix with the Mac's copies.
+      - node_modules:/app/node_modules
+
+volumes:
+  node_modules:
