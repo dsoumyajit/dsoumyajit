@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { SECTION_IDS } from '../schema/ids'
 import { daypartScript } from '~/utils/daypart'
+import { introScript } from '~/utils/intro'
 import { greetingFor } from '~/utils/persona'
 
 // All facts come from site/content/*.yaml via the content route (W3.1a).
@@ -28,8 +29,11 @@ const sections = SECTION_IDS.filter((id) => id !== 'projects' || projects.projec
 useHead({
   htmlAttrs: { lang: 'en' },
   title: profile.name,
-  // Day-part theme, set before first paint (W1.4).
-  script: [{ innerHTML: daypartScript, tagPriority: 'critical' }],
+  // Before first paint: day-part theme (W1.4) and whether the intro plays (W6.1a).
+  script: [
+    { innerHTML: daypartScript, tagPriority: 'critical' },
+    { innerHTML: introScript, tagPriority: 'critical' },
+  ],
 })
 
 const year = new Date().getFullYear()
@@ -38,6 +42,7 @@ const year = new Date().getFullYear()
 <template>
   <div class="flex min-h-screen flex-col bg-bg text-ink">
     <NuxtRouteAnnouncer />
+    <IntroOverlay />
 
     <!-- First focusable element: keyboard users can jump past the header. -->
     <a
