@@ -9,7 +9,6 @@ const text = z.string().trim().min(1)
 const id = z.string().regex(/^[a-z0-9]+(-[a-z0-9]+)*$/, 'must be kebab-case')
 const httpsUrl = z.url({ protocol: /^https$/, message: 'must be an https:// URL' })
 const yearMonth = z.string().regex(/^\d{4}-(0[1-9]|1[0-2])$/, 'must be YYYY-MM')
-const hex = z.string().regex(/^#[0-9a-fA-F]{6}$/, 'must be #rrggbb')
 const percent = z.number().min(0).max(100)
 
 /** Fails when two items share an id. */
@@ -25,7 +24,17 @@ const listOf = <T extends z.ZodType<{ id: string }>>(item: T) =>
   z.array(item).superRefine(uniqueIds)
 
 export const PERSONA_IDS = ['recruiter', 'hiring', 'engineer', 'explorer'] as const
-export const THEME_IDS = ['dawn', 'day', 'dusk', 'night'] as const
+/** Page sections in DOM order (docs/04); personas only change the quick-nav order. */
+export const SECTION_IDS = [
+  'summary',
+  'impact',
+  'flight-path',
+  'experience',
+  'skills',
+  'projects',
+  'education',
+  'contact',
+] as const
 export const personaId = z.enum(PERSONA_IDS)
 
 // Types (strict: an unknown key, e.g. a typo, is an error)
@@ -124,18 +133,8 @@ export const personaSchema = z.strictObject({
   id: personaId,
   label: text,
   greeting: text,
-  sectionOrder: z.array(id).min(1), // "Start here" quick-nav order only (D14)
-  highlight: z.array(id),
-})
-
-export const themePaletteSchema = z.strictObject({
-  id: z.enum(THEME_IDS),
-  bg: hex,
-  surface: hex,
-  ink: hex,
-  muted: hex,
-  accent: hex,
-  glow: hex,
+  sectionOrder: z.array(z.enum(SECTION_IDS)).min(1), // "Start here" quick-nav order only (D14)
+  highlight: z.array(id), // impact stat ids, most important first
 })
 
 export const changelogEntrySchema = z.strictObject({ date: z.iso.date(), text })
@@ -152,7 +151,6 @@ export const contentFiles = {
   'projects.yaml': z.strictObject({ projects: listOf(projectSchema) }), // may be empty (docs/01)
   'architecture.yaml': architectureMapSchema,
   'personas.yaml': z.strictObject({ personas: listOf(personaSchema).length(PERSONA_IDS.length) }),
-  'themes.yaml': z.strictObject({ themes: listOf(themePaletteSchema).length(THEME_IDS.length) }),
   'changelog.yaml': z.strictObject({ entries: z.array(changelogEntrySchema) }),
 } as const
 
@@ -167,5 +165,4 @@ export type MapNode = z.infer<typeof mapNodeSchema>
 export type ArchitectureMap = z.infer<typeof architectureMapSchema>
 export type Persona = z.infer<typeof personaSchema>
 export type PersonaId = z.infer<typeof personaId>
-export type ThemePalette = z.infer<typeof themePaletteSchema>
 export type ChangelogEntry = z.infer<typeof changelogEntrySchema>

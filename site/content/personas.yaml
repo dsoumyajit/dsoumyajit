@@ -1,0 +1,25 @@
+# Personas (docs/05). They only greet, reorder the "Start here" quick-nav and choose
+# which impact stats to highlight; they never add, hide or change facts (D3, D14).
+# sectionOrder: section ids from docs/04. highlight: stat ids from experience.yaml,
+# most important first, at most 5 (the impact strip shows 4–5).
+personas:
+  - id: recruiter
+    label: Recruiter
+    greeting: Hello! Here's the short version first.
+    sectionOrder: [summary, impact, experience, skills]
+    highlight: [build-time, new-platform-support, legacy-modules, onboarding-time, bundle-size]
+  - id: hiring
+    label: Hiring manager
+    greeting: Hello! Start with the impact and what I owned.
+    sectionOrder: [impact, experience, flight-path]
+    highlight: [new-platform-support, build-time, onboarding-time, legacy-modules, site-launch]
+  - id: engineer
+    label: Engineer
+    greeting: Hey! The flight-path map has the technical detail.
+    sectionOrder: [flight-path, skills, experience]
+    highlight: [bundle-size, build-time, new-platform-support, token-lifespan, legacy-modules]
+  - id: explorer
+    label: Just exploring
+    greeting: Welcome to mission control.
+    sectionOrder: [summary, impact, flight-path, experience, skills, education, contact]
+    highlight: [build-time, new-platform-support, bundle-size, legacy-modules, onboarding-time]

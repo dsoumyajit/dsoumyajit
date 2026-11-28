@@ -10,12 +10,15 @@ const site = (path: string) => fileURLToPath(new URL(`../../${path}`, import.met
 const load = (file: string): unknown => parse(readFileSync(site(`content/${file}`), 'utf8'))
 const resume = readFileSync(site('../docs/resume.md'), 'utf8')
 
-describe.each(['profile.yaml', 'skills.yaml', 'education.yaml'] as const)('%s', (file) => {
-  it('passes its schema', () => {
-    const result = contentFiles[file].safeParse(load(file))
-    expect(result.success ? [] : result.error.issues).toEqual([])
-  })
-})
+describe.each(['profile.yaml', 'skills.yaml', 'education.yaml', 'personas.yaml'] as const)(
+  '%s',
+  (file) => {
+    it('passes its schema', () => {
+      const result = contentFiles[file].safeParse(load(file))
+      expect(result.success ? [] : result.error.issues).toEqual([])
+    })
+  },
+)
 
 describe('content matches docs/resume.md', () => {
   it('profile', () => {
@@ -44,5 +47,21 @@ describe('content matches docs/resume.md', () => {
         `**${e.degree}** | ${e.institution}, ${e.location} | ${e.start} – ${e.end}`,
       )
     }
+  })
+})
+
+describe('personas.yaml', () => {
+  const { personas } = contentFiles['personas.yaml'].parse(load('personas.yaml'))
+  const { stats } = contentFiles['experience.yaml'].parse(load('experience.yaml'))
+  const statIds = new Set(stats.map((s) => s.id))
+
+  it.each(personas.map((p) => [p.id, p] as const))('%s highlights 4–5 real stats', (_, p) => {
+    expect(p.highlight.length).toBeGreaterThanOrEqual(4)
+    expect(p.highlight.length).toBeLessThanOrEqual(5)
+    for (const id of p.highlight) expect(statIds, `unknown stat "${id}"`).toContain(id)
+  })
+
+  it('no persona lists a section twice', () => {
+    for (const p of personas) expect(new Set(p.sectionOrder).size).toBe(p.sectionOrder.length)
   })
 })

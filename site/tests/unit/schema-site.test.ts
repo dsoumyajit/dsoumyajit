@@ -36,17 +36,6 @@ const persona = (id: string) => ({
   highlight: [],
 })
 const personas = { personas: PERSONA_IDS.map(persona) }
-const palette = (id: string) => ({
-  id,
-  bg: '#faf7f2',
-  surface: '#ffffff',
-  ink: '#111111',
-  muted: '#5b6470',
-  accent: '#0f766e',
-  glow: '#99f6e4',
-})
-const themes = { themes: ['dawn', 'day', 'dusk', 'night'].map(palette) }
-
 function issues(schema: z.ZodType, data: unknown): string {
   const result = schema.safeParse(data)
   return result.success
@@ -58,7 +47,6 @@ describe('valid content parses', () => {
   it.each([
     ['architecture.yaml', map],
     ['personas.yaml', personas],
-    ['themes.yaml', themes],
     ['changelog.yaml', { entries: [{ date: '2026-11-28', text: 'Design system done' }] }],
   ] as const)('%s', (file, data) => {
     expect(issues(contentFiles[file], data)).toBe('')
@@ -102,10 +90,15 @@ describe('invalid content is rejected', () => {
       'personas',
     ],
     [
-      'short hex colour',
-      contentFiles['themes.yaml'],
-      { themes: [...themes.themes.slice(0, 3), { ...palette('night'), bg: '#000' }] },
-      'must be #rrggbb',
+      'quick-nav to a section that does not exist',
+      contentFiles['personas.yaml'],
+      {
+        personas: [
+          ...personas.personas.slice(0, 3),
+          { ...persona('explorer'), sectionOrder: ['blog'] },
+        ],
+      },
+      'personas.3.sectionOrder.0',
     ],
     [
       'impossible date',
