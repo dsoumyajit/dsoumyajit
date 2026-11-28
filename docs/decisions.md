@@ -16,3 +16,4 @@
 - D14 Personas never move sections. They change the greeting, highlights, the map tour and a "Start here" quick-nav order. Reason: CSS `order` breaks keyboard and screen-reader order (WCAG 2.4.3, 1.3.2) and moving sections after load causes layout shift.
 - D15 Contrast: text pairs are ink/muted/accent on bg/surface (AA 4.5:1); glow is decorative only. Dawn muted changed #6B7280 -> #636B78 (4.47 -> 4.97:1).
 - D16 Day-part hours are half-open [start, end); the platform-integrations map node is `owned` (Meta), with the guidance of other platforms stated in its blurb.
+- D17 Dev deps: `typescript@^6` (pinned below 7: TypeScript 7.0 breaks vue-tsc) and `vue-tsc` for type checking; owner approved.
