@@ -61,6 +61,21 @@ export function resolvePersona({ chosen, linkAs, saved, referrer }: PersonaInput
   return personaFromReferrer(referrer) ?? DEFAULT_PERSONA
 }
 
+/**
+ * Greeting line (docs/05): a personal link names the team; otherwise a returning
+ * visitor (one who chose a persona before) gets "Welcome back!"; otherwise the
+ * persona's greeting. Text only: callers render it with {{ }}, never v-html.
+ */
+export function greetingFor(opts: {
+  forName: string | null
+  returning: boolean
+  personaGreeting: string
+}): string {
+  if (opts.forName) return `Hello, ${opts.forName} team.`
+  if (opts.returning) return 'Welcome back!'
+  return opts.personaGreeting
+}
+
 /** Saved persona, or null. Storage can be blocked or hold junk: never throws. */
 export function readSavedPersona(storage: Pick<Storage, 'getItem'> | null | undefined) {
   try {

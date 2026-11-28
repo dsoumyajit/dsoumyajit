@@ -24,14 +24,18 @@ export function usePersona() {
   const persona = useState<PersonaId>('persona', () => DEFAULT_PERSONA)
   /** `?for=` personal-link name, sanitized (docs/05). Never saved. */
   const forName = useState<string | null>('for-name', () => null)
+  /** A persona was saved on an earlier visit (no tracking: just that saved choice). */
+  const returning = useState('returning', () => false)
 
   /** Client only: ?as= link, then saved choice, then referrer hint; ?for= name. */
   function resolve() {
     const params = new URLSearchParams(window.location.search)
     forName.value = sanitizeFor(params.get('for'))
+    const saved = readSavedPersona(localStore())
+    returning.value = saved !== null
     persona.value = resolvePersona({
       linkAs: params.get('as'),
-      saved: readSavedPersona(localStore()),
+      saved,
       referrer: document.referrer,
     })
   }
@@ -42,5 +46,5 @@ export function usePersona() {
     savePersona(localStore(), id)
   }
 
-  return { persona, forName, resolve, choose }
+  return { persona, forName, returning, resolve, choose }
 }

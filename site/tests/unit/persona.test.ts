@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import {
   STATE_KEY,
+  greetingFor,
   personaFromReferrer,
   readSavedPersona,
   resolvePersona,
@@ -121,5 +122,16 @@ describe('saved persona (localStorage)', () => {
     expect(() => savePersona(blocked, 'engineer')).not.toThrow()
     expect(readSavedPersona(null)).toBeNull()
     expect(() => savePersona(undefined, 'engineer')).not.toThrow()
+  })
+})
+
+describe('greetingFor: personal link > returning > persona', () => {
+  const personaGreeting = 'Welcome to mission control.'
+  it.each([
+    [{ forName: 'Acme', returning: true }, 'Hello, Acme team.'],
+    [{ forName: null, returning: true }, 'Welcome back!'],
+    [{ forName: null, returning: false }, personaGreeting],
+  ])('%j → %j', (opts, expected) => {
+    expect(greetingFor({ ...opts, personaGreeting })).toBe(expected)
   })
 })

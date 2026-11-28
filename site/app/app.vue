@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { SECTION_IDS } from '../schema/ids'
 import { daypartScript } from '~/utils/daypart'
+import { greetingFor } from '~/utils/persona'
 
 // All facts come from site/content/*.yaml via the content route (W3.1a).
 const { data: content, error } = await useContent()
@@ -11,12 +12,15 @@ if (error.value || !content.value) {
 const { profile, experience, skills, education, projects, architecture, personas } = content.value
 
 // Active persona (docs/05): explorer in the static HTML, resolved in the browser.
-const { persona: personaId, forName, resolve, choose } = usePersona()
+const { persona: personaId, forName, returning, resolve, choose } = usePersona()
 onMounted(resolve)
 const persona = computed(() => personas.personas.find((p) => p.id === personaId.value)!)
-// Personal link (?for=Acme) greets the team by name; otherwise the persona's greeting.
 const greeting = computed(() =>
-  forName.value ? `Hello, ${forName.value} team.` : persona.value.greeting,
+  greetingFor({
+    forName: forName.value,
+    returning: returning.value,
+    personaGreeting: persona.value.greeting,
+  }),
 )
 // Sections actually on the page (projects is hidden while empty, docs/01).
 const sections = SECTION_IDS.filter((id) => id !== 'projects' || projects.projects.length > 0)
