@@ -28,7 +28,7 @@ const year = new Date().getFullYear()
     <header class="border-b border-muted/30">
       <div class="mx-auto flex max-w-5xl items-center justify-between px-6 py-4">
         <a href="/" class="font-display text-2xl">Soumyajit Das</a>
-        <!-- Theme switch goes here (W1.5b). -->
+        <ThemeSwitch />
       </div>
     </header>
 
