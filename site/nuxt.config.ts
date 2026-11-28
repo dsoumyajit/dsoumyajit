@@ -5,8 +5,17 @@ export default defineNuxtConfig({
   compatibilityDate: '2025-07-15',
   devtools: { enabled: true },
   modules: ['@nuxt/eslint'],
-  // Theme tokens + Tailwind (W1.1).
-  css: ['~/assets/css/main.css'],
+  css: [
+    // Self-hosted fonts (W1.2, option A). Bundled into the build: no requests to font
+    // services. Each file declares latin + latin-ext with unicode-range and
+    // font-display: swap, so browsers download only the subsets a page uses.
+    '@fontsource/instrument-serif/latin-400.css',
+    '@fontsource-variable/instrument-sans/wght.css',
+    '@fontsource/ibm-plex-mono/latin-400.css',
+    '@fontsource/ibm-plex-mono/latin-500.css',
+    // Theme tokens + Tailwind (W1.1).
+    '~/assets/css/main.css',
+  ],
   vite: { plugins: [tailwindcss()] },
   // Strict TypeScript (Nuxt's default, stated explicitly so it can't silently change).
   typescript: {

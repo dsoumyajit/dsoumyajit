@@ -19,3 +19,4 @@
 - D17 Dev deps: `typescript@^6` (pinned below 7: TypeScript 7.0 breaks vue-tsc) and `vue-tsc` for type checking; owner approved.
 - D18 Docker dev image pinned to `node:26-slim` (Debian); corepack@0.36.0 installed from npm because Node 25+ no longer bundles it.
 - D19 W0.3 split into W0.3a (ESLint + Prettier) and W0.3b (Vitest + `pnpm verify`) to stay within 3 files. pnpm minimumReleaseAge protection stays on with no exceptions; eslint pinned at ^10.15.0 because 10.16.0 was too new.
+- D20 Fonts: option A — Instrument Serif (display), Instrument Sans Variable (text, default), IBM Plex Mono (labels), self-hosted via Fontsource packages; stat numbers use the sans face (serif "1" looks like "l").

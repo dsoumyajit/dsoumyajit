@@ -66,3 +66,15 @@
   --color-accent: var(--accent);
   --color-glow: var(--glow);
 }
+
+/*
+ * Fonts (W1.2, option A; files loaded in nuxt.config.ts). Classes:
+ * font-display (name, headings), font-sans (body, default), font-mono (labels).
+ * Instrument Serif's "1" looks like "l", so numbers (stats) use font-sans, not
+ * font-display.
+ */
+@theme {
+  --font-display: 'Instrument Serif', Georgia, 'Times New Roman', serif;
+  --font-sans: 'Instrument Sans Variable', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+}

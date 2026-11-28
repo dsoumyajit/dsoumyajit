@@ -11,8 +11,9 @@ useHead({
   <main class="min-h-screen bg-bg p-8 text-ink">
     <NuxtRouteAnnouncer />
     <div class="max-w-xl rounded-lg border-l-4 border-accent bg-surface p-6">
-      <h1 class="text-3xl font-semibold">Soumyajit Das</h1>
-      <p class="mt-2 text-muted">Product Engineer | C#/.NET, Vue.js, Ad-Tech Platforms</p>
+      <p class="font-mono text-xs tracking-widest text-muted uppercase">Bangalore, Karnataka</p>
+      <h1 class="mt-2 font-display text-5xl">Soumyajit Das</h1>
+      <p class="mt-2 font-medium">Product Engineer | C#/.NET, Vue.js, Ad-Tech Platforms</p>
     </div>
   </main>
 </template>
