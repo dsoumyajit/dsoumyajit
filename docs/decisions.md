@@ -6,7 +6,7 @@
 - D4 Intro ~4s with Skip on every load; nothing remembered.
 - D5 Order: website -> deploy stage 1 -> SEO -> assistant -> MCP.
 - D6 Stack: Nuxt 4 static, Tailwind, GSAP, Canvas, SVG map, YAML+Zod, Vitest/Playwright/Lighthouse, pnpm, Docker.
-- D7 Repo: existing `dsoumyajit/dsoumyajit`; root README untouched; app in `site/`; docs in `docs/`.
+- D7 Repo: existing `dsoumyajit/dsoumyajit`; root README untouched (superseded by D24); app in `site/`; docs in `docs/`.
 - D8 Agent-agnostic: AGENTS.md canonical; CLAUDE.md/GEMINI.md pointers; automated gates, no reliance on agent-specific skills.
 - D9 Public repo: phone number removed from docs/resume.md. The resume PDF is NOT in the pack because it contains the phone number; decide later whether to publish a phone-free PDF for the site.
 - D10 Phase 1 uses resume content only; projects/case studies later; no photo yet (slot reserved).
@@ -22,4 +22,5 @@
 - D20 Fonts: option A — Instrument Serif (display), Instrument Sans Variable (text, default), IBM Plex Mono (labels), self-hosted via Fontsource packages; stat numbers use the sans face (serif "1" looks like "l").
 - D21 zod is a dev dependency (build-time content validation only); content schemas live in `site/schema/content.ts` with one schema per content file (`contentFiles`). Cross-file checks belong to W2.5.
 - D22 No themes.yaml: theme colours live only in `site/app/assets/css/main.css` (contrast-tested by W1.3), so there is no second copy to drift. The themes schema is removed in W2.4.
-- D23 Branch plan (owner): `v2` becomes `main` once the site is ready (at W8.3). Before switching: copy `README.md` from `main` into the `v2` root unchanged (it is the GitHub profile README, shown from the default branch), and replace `main`'s `.github/workflows/deploy.yml` (builds the old site with npm from the repo root) with a deploy of `site/` output. Dependabot (`.github/dependabot.yml`) only starts working after the switch.
+- D23 Branch plan (owner): `v2` becomes `main` once the site is ready (at W8.3). Before switching: `v2` must have its own profile `README.md` (D24; GitHub shows it from the default branch), and replace `main`'s `.github/workflows/deploy.yml` (builds the old site with npm from the repo root) with a deploy of `site/` output. Dependabot (`.github/dependabot.yml`) only starts working after the switch.
+- D24 Profile README (owner): build a new one on `v2` rather than copying `main`'s. Facts come from `site/content/*.yaml` (same source as the site), so README and site cannot disagree; e.g. email is the resume's `hello@dsoumyajit.in`, not the old README's gmail address. Chunk W8.2b.

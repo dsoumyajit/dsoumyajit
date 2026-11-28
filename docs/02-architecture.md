@@ -9,7 +9,7 @@
 
 ## Repo layout (repo `dsoumyajit/dsoumyajit`)
 ```
-README.md            GitHub profile README — DO NOT TOUCH
+README.md            GitHub profile README, rebuilt on v2 from site/content (D24)
 AGENTS.md CLAUDE.md GEMINI.md
 docs/                all project docs (this folder)
 site/                the Nuxt app (Cloudflare Pages root dir could be `site`)

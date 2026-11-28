@@ -1,6 +1,6 @@
 # AGENTS.md — read this first
 
-This repo (`dsoumyajit/dsoumyajit`) holds Soumyajit Das's GitHub profile README (root `README.md`, **never edit it**) plus his personal portfolio site ("Mission Control") in `site/`. Docs live in `docs/`. Any AI agent (Claude, Gemini, Codex, Cursor, others) can work here; this file is the single source of rules.
+This repo (`dsoumyajit/dsoumyajit`) holds Soumyajit Das's GitHub profile README (root `README.md`) plus his personal portfolio site ("Mission Control") in `site/`. On `v2` the profile README is rebuilt from the same content as the site (D24); edit it only in its own chunk, never on `main` directly. Docs live in `docs/`. Any AI agent (Claude, Gemini, Codex, Cursor, others) can work here; this file is the single source of rules.
 
 ## Start of every session (mandatory)
 1. Read `docs/progress.md` (what is done, what is next) and `docs/decisions.md`.
