@@ -171,7 +171,7 @@ onMounted(() => (ready.value = true))
         :transform="`translate(${center(n).x} ${center(n).y})`"
         tabindex="0"
         role="button"
-        :aria-label="`${n.label}: ${INVOLVEMENT[n.involvement]}, ${n.layer} layer`"
+        :aria-label="`${n.label} ${n.layer}, ${INVOLVEMENT[n.involvement]}`"
         :aria-pressed="pinned === n.id"
         class="group cursor-pointer outline-none motion-safe:transition-opacity"
         :opacity="lit && !lit.has(n.id) ? 0.35 : 1"
@@ -211,24 +211,23 @@ onMounted(() => (ready.value = true))
                 : 'fill-surface stroke-muted'
           "
         />
-        <text
-          text-anchor="middle"
-          y="-4"
-          font-size="19"
-          class="font-medium"
-          :class="n.involvement === 'owned' ? 'fill-bg' : 'fill-ink'"
-        >
-          {{ n.label }}
-        </text>
-        <text
-          text-anchor="middle"
-          y="20"
-          font-size="12"
-          letter-spacing="1.5"
-          class="font-mono uppercase"
-          :class="n.involvement === 'owned' ? 'fill-bg' : 'fill-muted'"
-        >
-          {{ n.layer }}
+        <!-- One <text> with two lines and a real space between them, so the visible text
+             reads "MCP server ai" (not "MCP serverai") and the accessible name can start
+             with exactly what is shown (WCAG 2.5.3 Label in Name). -->
+        <text text-anchor="middle" :class="n.involvement === 'owned' ? 'fill-bg' : 'fill-ink'">
+          {{ '' }}
+          <tspan x="0" y="-4" font-size="19" class="font-medium">{{ n.label }}</tspan>
+          {{ ' ' }}
+          <tspan
+            x="0"
+            y="20"
+            font-size="12"
+            letter-spacing="1.5"
+            class="font-mono uppercase"
+            :class="n.involvement === 'owned' ? '' : 'fill-muted'"
+          >
+            {{ n.layer }}
+          </tspan>
         </text>
       </g>
     </svg>
