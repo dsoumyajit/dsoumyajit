@@ -11,9 +11,13 @@ if (error.value || !content.value) {
 const { profile, experience, skills, education, projects, architecture, personas } = content.value
 
 // Active persona (docs/05): explorer in the static HTML, resolved in the browser.
-const { persona: personaId, resolve, choose } = usePersona()
+const { persona: personaId, forName, resolve, choose } = usePersona()
 onMounted(resolve)
 const persona = computed(() => personas.personas.find((p) => p.id === personaId.value)!)
+// Personal link (?for=Acme) greets the team by name; otherwise the persona's greeting.
+const greeting = computed(() =>
+  forName.value ? `Hello, ${forName.value} team.` : persona.value.greeting,
+)
 // Sections actually on the page (projects is hidden while empty, docs/01).
 const sections = SECTION_IDS.filter((id) => id !== 'projects' || projects.projects.length > 0)
 
@@ -48,7 +52,7 @@ const year = new Date().getFullYear()
 
     <!-- tabindex=-1 lets the skip link move focus here, not just scroll. -->
     <main id="main" tabindex="-1" class="mx-auto w-full max-w-5xl flex-1 px-6 py-12">
-      <HeroSection :profile="profile" />
+      <HeroSection :profile="profile" :greeting="greeting" />
       <PersonaBar
         :personas="personas.personas"
         :active="persona"

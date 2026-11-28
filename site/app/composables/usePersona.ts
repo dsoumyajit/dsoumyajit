@@ -1,5 +1,11 @@
 import type { PersonaId } from '../../schema/ids'
-import { DEFAULT_PERSONA, readSavedPersona, resolvePersona, savePersona } from '~/utils/persona'
+import {
+  DEFAULT_PERSONA,
+  readSavedPersona,
+  resolvePersona,
+  sanitizeFor,
+  savePersona,
+} from '~/utils/persona'
 
 /** localStorage can throw just by being accessed when blocked (docs/05). */
 function localStore(): Storage | null {
@@ -16,11 +22,15 @@ function localStore(): Storage | null {
  */
 export function usePersona() {
   const persona = useState<PersonaId>('persona', () => DEFAULT_PERSONA)
+  /** `?for=` personal-link name, sanitized (docs/05). Never saved. */
+  const forName = useState<string | null>('for-name', () => null)
 
-  /** Client only: ?as= link, then saved choice, then referrer hint. */
+  /** Client only: ?as= link, then saved choice, then referrer hint; ?for= name. */
   function resolve() {
+    const params = new URLSearchParams(window.location.search)
+    forName.value = sanitizeFor(params.get('for'))
     persona.value = resolvePersona({
-      linkAs: new URLSearchParams(window.location.search).get('as'),
+      linkAs: params.get('as'),
       saved: readSavedPersona(localStore()),
       referrer: document.referrer,
     })
@@ -32,5 +42,5 @@ export function usePersona() {
     savePersona(localStore(), id)
   }
 
-  return { persona, resolve, choose }
+  return { persona, forName, resolve, choose }
 }

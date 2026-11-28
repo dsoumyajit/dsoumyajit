@@ -1,9 +1,13 @@
 <script setup lang="ts">
 import type { Profile } from '../../schema/content'
 
-// Hero (docs/04 §2), static. Every word comes from profile.yaml. The persona greeting
-// (W5) and the generative canvas background (W6.2) are added in later chunks.
-const { profile } = defineProps<{ profile: Profile }>()
+// Hero (docs/04 §2). Every fact comes from profile.yaml; the greeting line comes from
+// the persona or a personal link (W5.3a). The generative canvas background comes in W6.2.
+const { profile, greeting } = defineProps<{
+  profile: Profile
+  /** Persona greeting or "Hello, <name> team." (W5.3a). Rendered as text, never HTML. */
+  greeting: string
+}>()
 
 // One-line value statement = the summary's first sentence; the rest follows below it,
 // so the whole summary is shown and nothing is reworded.
@@ -18,7 +22,9 @@ const more = rest.join(' ')
     class="grid items-center gap-10 py-8 md:grid-cols-[1fr_auto] md:py-16"
   >
     <div class="max-w-2xl">
-      <p class="font-mono text-xs tracking-widest text-muted uppercase">
+      <!-- Two lines reserved on phones, so a longer personal greeting never shifts the page. -->
+      <p class="min-h-12 text-lg font-medium text-accent md:min-h-0">{{ greeting }}</p>
+      <p class="mt-3 font-mono text-xs tracking-widest text-muted uppercase">
         {{ profile.location }}
       </p>
       <h1 id="hero-title" class="mt-3 font-display text-5xl leading-none md:text-7xl">
