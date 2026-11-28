@@ -2,7 +2,7 @@
 import type { Profile } from '../../schema/content'
 
 // Hero (docs/04 §2). Every fact comes from profile.yaml; the greeting line comes from
-// the persona or a personal link (W5.3a). The generative canvas background comes in W6.2.
+// the persona or a personal link (W5.3a). Behind it: the generative canvas (W6.2).
 const { profile, greeting } = defineProps<{
   profile: Profile
   /** Persona greeting or "Hello, <name> team." (W5.3a). Rendered as text, never HTML. */
@@ -19,8 +19,9 @@ const more = rest.join(' ')
   <section
     id="summary"
     aria-labelledby="hero-title"
-    class="grid items-center gap-10 py-8 md:grid-cols-[1fr_auto] md:py-16"
+    class="relative isolate grid items-center gap-10 py-8 md:grid-cols-[1fr_auto] md:py-16"
   >
+    <HeroCanvas />
     <div class="max-w-2xl">
       <!-- Two lines reserved on phones, so a longer personal greeting never shifts the page. -->
       <p class="min-h-12 text-lg font-medium text-accent md:min-h-0">{{ greeting }}</p>
