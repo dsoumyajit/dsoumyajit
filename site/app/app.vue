@@ -48,6 +48,7 @@ const year = new Date().getFullYear()
         :roles="experience.roles"
         :highlight="persona.highlight"
       />
+      <ExperienceTimeline :roles="experience.roles" />
     </main>
 
     <footer class="border-t border-muted/30">
