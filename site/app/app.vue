@@ -1,11 +1,17 @@
 <script setup lang="ts">
 import { daypartScript } from '~/utils/daypart'
 
-// Placeholder page for W0.1. The text is copied exactly from docs/resume.md;
-// from W2 onward it comes from site/content/*.yaml.
+// All facts come from site/content/*.yaml via the content route (W3.1a).
+const { data: content, error } = await useContent()
+if (error.value || !content.value) {
+  // Fails `nuxt generate` loudly instead of publishing an empty page.
+  throw createError({ statusCode: 500, statusMessage: 'Content failed to load', fatal: true })
+}
+const { profile } = content.value
+
 useHead({
   htmlAttrs: { lang: 'en' },
-  title: 'Soumyajit Das',
+  title: profile.name,
   // Day-part theme, set before first paint (W1.4).
   script: [{ innerHTML: daypartScript, tagPriority: 'critical' }],
 })
@@ -27,7 +33,7 @@ const year = new Date().getFullYear()
 
     <header class="border-b border-muted/30">
       <div class="mx-auto flex max-w-5xl items-center justify-between px-6 py-4">
-        <a href="/" class="font-display text-2xl">Soumyajit Das</a>
+        <a href="/" class="font-display text-2xl">{{ profile.name }}</a>
         <ThemeSwitch />
       </div>
     </header>
@@ -35,15 +41,17 @@ const year = new Date().getFullYear()
     <!-- tabindex=-1 lets the skip link move focus here, not just scroll. -->
     <main id="main" tabindex="-1" class="mx-auto w-full max-w-5xl flex-1 px-6 py-12">
       <div class="max-w-xl rounded-lg border-l-4 border-accent bg-surface p-6">
-        <p class="font-mono text-xs tracking-widest text-muted uppercase">Bangalore, Karnataka</p>
-        <h1 class="mt-2 font-display text-5xl">Soumyajit Das</h1>
-        <p class="mt-2 font-medium">Product Engineer | C#/.NET, Vue.js, Ad-Tech Platforms</p>
+        <p class="font-mono text-xs tracking-widest text-muted uppercase">
+          {{ profile.location }}
+        </p>
+        <h1 class="mt-2 font-display text-5xl">{{ profile.name }}</h1>
+        <p class="mt-2 font-medium">{{ profile.headline }}</p>
       </div>
     </main>
 
     <footer class="border-t border-muted/30">
       <p class="mx-auto max-w-5xl px-6 py-6 font-mono text-xs text-muted">
-        © {{ year }} Soumyajit Das
+        © {{ year }} {{ profile.name }}
       </p>
     </footer>
   </div>

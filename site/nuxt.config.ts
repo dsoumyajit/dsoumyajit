@@ -17,6 +17,11 @@ export default defineNuxtConfig({
     '~/assets/css/main.css',
   ],
   vite: { plugins: [tailwindcss()] },
+  // content/*.yaml is bundled into the server build for server/api/content.get.ts (W3.1a).
+  nitro: { serverAssets: [{ baseName: 'content', dir: '../content' }] },
+  // One-page site: inline the page data in index.html instead of a separate
+  // _payload.json request on every first load.
+  experimental: { payloadExtraction: false },
   // Strict TypeScript (Nuxt's default, stated explicitly so it can't silently change).
   typescript: {
     strict: true,
