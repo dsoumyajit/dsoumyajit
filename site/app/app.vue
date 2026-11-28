@@ -7,7 +7,7 @@ if (error.value || !content.value) {
   // Fails `nuxt generate` loudly instead of publishing an empty page.
   throw createError({ statusCode: 500, statusMessage: 'Content failed to load', fatal: true })
 }
-const { profile, experience, skills, education, personas } = content.value
+const { profile, experience, skills, education, architecture, personas } = content.value
 // Default persona until the picker and personal links arrive (W5).
 const persona = personas.personas.find((p) => p.id === 'explorer')!
 
@@ -48,6 +48,7 @@ const year = new Date().getFullYear()
         :roles="experience.roles"
         :highlight="persona.highlight"
       />
+      <FlightPathMap :map="architecture" :roles="experience.roles" />
       <ExperienceTimeline :roles="experience.roles" />
       <SkillsSection :groups="skills.groups" />
       <EducationSection :education="education.education" />
