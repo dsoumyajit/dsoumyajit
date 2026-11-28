@@ -26,6 +26,9 @@ const greeting = computed(() =>
 // Sections actually on the page (projects is hidden while empty, docs/01).
 const sections = SECTION_IDS.filter((id) => id !== 'projects' || projects.projects.length > 0)
 
+// Sections below the fold fade in as they scroll into view (W6.3a).
+useReveal()
+
 useHead({
   htmlAttrs: { lang: 'en' },
   title: profile.name,
