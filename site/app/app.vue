@@ -7,7 +7,9 @@ if (error.value || !content.value) {
   // Fails `nuxt generate` loudly instead of publishing an empty page.
   throw createError({ statusCode: 500, statusMessage: 'Content failed to load', fatal: true })
 }
-const { profile } = content.value
+const { profile, experience, personas } = content.value
+// Default persona until the picker and personal links arrive (W5).
+const persona = personas.personas.find((p) => p.id === 'explorer')!
 
 useHead({
   htmlAttrs: { lang: 'en' },
@@ -41,6 +43,11 @@ const year = new Date().getFullYear()
     <!-- tabindex=-1 lets the skip link move focus here, not just scroll. -->
     <main id="main" tabindex="-1" class="mx-auto w-full max-w-5xl flex-1 px-6 py-12">
       <HeroSection :profile="profile" />
+      <ImpactStrip
+        :stats="experience.stats"
+        :roles="experience.roles"
+        :highlight="persona.highlight"
+      />
     </main>
 
     <footer class="border-t border-muted/30">
