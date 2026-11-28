@@ -2,6 +2,9 @@
 // site/content/*.yaml and must pass these checks at build time. Checks that span
 // several files (role ids used by the map, phone-number scan) come in W2.5.
 import { z } from 'zod'
+import { PERSONA_IDS, SECTION_IDS } from './ids.ts'
+
+export { PERSONA_IDS, SECTION_IDS } from './ids.ts'
 
 // Shared building blocks
 const text = z.string().trim().min(1)
@@ -23,18 +26,6 @@ function uniqueIds<T extends { id: string }>(items: T[], ctx: z.RefinementCtx) {
 const listOf = <T extends z.ZodType<{ id: string }>>(item: T) =>
   z.array(item).superRefine(uniqueIds)
 
-export const PERSONA_IDS = ['recruiter', 'hiring', 'engineer', 'explorer'] as const
-/** Page sections in DOM order (docs/04); personas only change the quick-nav order. */
-export const SECTION_IDS = [
-  'summary',
-  'impact',
-  'flight-path',
-  'experience',
-  'skills',
-  'projects',
-  'education',
-  'contact',
-] as const
 export const personaId = z.enum(PERSONA_IDS)
 
 // Types (strict: an unknown key, e.g. a typo, is an error)
@@ -164,5 +155,5 @@ export type Project = z.infer<typeof projectSchema>
 export type MapNode = z.infer<typeof mapNodeSchema>
 export type ArchitectureMap = z.infer<typeof architectureMapSchema>
 export type Persona = z.infer<typeof personaSchema>
-export type PersonaId = z.infer<typeof personaId>
+export type { PersonaId, SectionId } from './ids.ts'
 export type ChangelogEntry = z.infer<typeof changelogEntrySchema>
