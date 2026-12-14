@@ -4,7 +4,6 @@ import {
   Github,
   Linkedin,
   Mail,
-  Phone,
   MapPin,
   CheckCircle,
   Send,
@@ -48,7 +47,6 @@ const isSubmitting = ref(false);
 const showSuccessToast = ref(false);
 const isMobileMenuOpen = ref(false);
 const activeSection = ref('about');
-const lastUsedChannel = ref<'email' | 'whatsapp'>('email');
 
 // Scroll-direction back to top logic
 const showScrollTop = ref(false);
@@ -92,21 +90,19 @@ const scrollToTop = () => {
   });
 };
 
-// Form submit action - structures a friendly message and directs to the selected channel (Email or WhatsApp)
-const submitToChannel = (channel: 'email' | 'whatsapp') => {
+// Form submit action - structures a friendly message and opens it as an email draft
+const submitToChannel = () => {
   if (!nameInput.value.trim() || !messageInput.value.trim()) {
     return;
   }
 
   isSubmitting.value = true;
-  lastUsedChannel.value = channel;
 
-  if (channel === 'email') {
-    const recipient = PORTFOLIO_CONFIG.personal.email;
-    const emailSubject = `Hello Soumyajit! — Let's connect (from ${nameInput.value})`;
+  const recipient = PORTFOLIO_CONFIG.personal.email;
+  const emailSubject = `Hello Soumyajit! — Let's connect (from ${nameInput.value})`;
 
-    // Clean, warm, and highly engaging email body template
-    const emailBody = `Hi Soumyajit,
+  // Clean, warm, and highly engaging email body template
+  const emailBody = `Hi Soumyajit,
 
 I visited your portfolio and would love to get in touch!
 
@@ -120,24 +116,8 @@ Let's connect soon!
 Best regards,
 ${nameInput.value}`;
 
-    const mailtoUrl = `mailto:${recipient}?subject=${encodeURIComponent(emailSubject)}&body=${encodeURIComponent(emailBody)}`;
-    window.location.href = mailtoUrl;
-  } else {
-    const rawPhone = PORTFOLIO_CONFIG.personal.phone.replace(/[^0-9]/g, '');
-
-    // Clean, crisp WhatsApp text message
-    const waText = `Hi Soumyajit,
-
-I visited your portfolio and would love to get in touch!
-
-From: ${nameInput.value}
-
-Message:
-${messageInput.value}`;
-
-    const waUrl = `https://wa.me/${rawPhone}?text=${encodeURIComponent(waText)}`;
-    window.open(waUrl, '_blank', 'noopener,noreferrer');
-  }
+  const mailtoUrl = `mailto:${recipient}?subject=${encodeURIComponent(emailSubject)}&body=${encodeURIComponent(emailBody)}`;
+  window.location.href = mailtoUrl;
 
   // Friendly visual interaction feedback loop
   setTimeout(() => {
@@ -363,7 +343,7 @@ onUnmounted(() => {
             </div>
 
             <!-- Communication channels -->
-            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 max-w-xl pt-2">
+            <div class="grid grid-cols-1 gap-3 max-w-xs pt-2">
               <a :href="`mailto:${PORTFOLIO_CONFIG.personal.email}`"
                 class="flex items-center justify-between p-3.5 rounded-xl bg-gray-900/30 border border-gray-850 hover:border-indigo-500/35 text-left transition duration-200 group">
                 <div class="flex items-center space-x-2.5 bg-transparent min-w-0">
@@ -377,34 +357,6 @@ onUnmounted(() => {
                 <ArrowUpRight class="w-3.5 h-3.5 text-slate-500 group-hover:text-indigo-400 transition shrink-0" />
               </a>
 
-              <a :href="`tel:${PORTFOLIO_CONFIG.personal.phone.replace(/\s+/g, '')}`"
-                class="flex items-center justify-between p-3.5 rounded-xl bg-gray-900/30 border border-gray-850 hover:border-indigo-500/35 text-left transition duration-200 group">
-                <div class="flex items-center space-x-2.5 bg-transparent min-w-0">
-                  <Phone class="w-4 h-4 text-[#25D366] shrink-0" />
-                  <div class="font-mono text-[11px] min-w-0">
-                    <p class="text-[9px] text-slate-500 leading-tight">PHONE</p>
-                    <p class="text-white text-xs font-semibold group-hover:text-indigo-200 transition">Call Directly</p>
-                  </div>
-                </div>
-                <ArrowUpRight class="w-3.5 h-3.5 text-slate-500 group-hover:text-indigo-400 transition shrink-0" />
-              </a>
-
-              <a :href="`https://wa.me/${PORTFOLIO_CONFIG.personal.phone.replace(/[^0-9]/g, '')}`" target="_blank"
-                rel="noopener noreferrer"
-                class="flex items-center justify-between p-3.5 rounded-xl bg-gray-900/30 border border-gray-850 hover:border-emerald-500/35 text-left transition duration-200 group">
-                <div class="flex items-center space-x-2.5 bg-transparent min-w-0">
-                  <svg class="w-4 h-4 text-[#25D366] shrink-0 fill-current" viewBox="0 0 24 24">
-                    <path
-                      d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L0 24l6.335-1.662c1.8.983 3.834 1.493 5.903 1.495h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z" />
-                  </svg>
-                  <div class="font-mono text-[11px] min-w-0">
-                    <p class="text-[9px] text-slate-500 leading-tight">WHATSAPP</p>
-                    <p class="text-white text-xs font-semibold group-hover:text-emerald-300 transition">Message on
-                      WhatsApp</p>
-                  </div>
-                </div>
-                <ArrowUpRight class="w-3.5 h-3.5 text-slate-500 group-hover:text-emerald-400 transition shrink-0" />
-              </a>
             </div>
           </div>
 
@@ -579,12 +531,12 @@ onUnmounted(() => {
               <h2 class="text-2xl font-bold text-white tracking-tight border-b border-gray-900/30 pb-3">Say Hello!</h2>
               <p class="text-xs text-slate-400 leading-relaxed font-sans">
                 Have an exciting project, custom requirement, or a job opportunity you'd like to discuss? I am always
-                open to connecting and collaborating. Pick your preferred channel below to reach out instantly!
+                open to connecting and collaborating. Leave a message below and it opens as an email draft, ready to send.
               </p>
             </div>
           </div>
 
-          <!-- Column 2: Form Container (Dual buttons: Email or WhatsApp) -->
+          <!-- Column 2: Form Container (sends via Email) -->
           <div class="lg:col-span-8 bg-gray-950/25 border border-gray-900 p-5 sm:p-7 rounded-2xl w-full">
             <div class="space-y-4">
 
@@ -606,25 +558,14 @@ onUnmounted(() => {
               </div>
 
               <!-- Action buttons -->
-              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2">
+              <div class="grid grid-cols-1 gap-3 pt-2">
                 <!-- Send via Email Button -->
-                <button type="button" id="btn-submit-email" @click="submitToChannel('email')" :disabled="isSubmitting"
+                <button type="button" id="btn-submit-email" @click="submitToChannel()" :disabled="isSubmitting"
                   class="w-full py-4 bg-indigo-950/45 hover:bg-indigo-900/60 text-indigo-300 hover:text-indigo-200 border border-indigo-500/35 hover:border-indigo-400/60 shadow-lg shadow-indigo-950/20 active:scale-[0.99] disabled:opacity-50 text-xs font-mono font-bold rounded-xl flex items-center justify-center space-x-2 transition duration-250 cursor-pointer">
                   <Mail class="w-3.5 h-3.5" />
-                  <span>{{ isSubmitting && lastUsedChannel === 'email' ? 'Opening Email...' : 'Send via Email' }}</span>
+                  <span>{{ isSubmitting ? 'Opening Email...' : 'Send via Email' }}</span>
                 </button>
 
-                <!-- Send via WhatsApp Button -->
-                <button type="button" id="btn-submit-whatsapp" @click="submitToChannel('whatsapp')"
-                  :disabled="isSubmitting"
-                  class="w-full py-4 bg-emerald-950/35 hover:bg-emerald-900/50 text-emerald-400 hover:text-emerald-350 border border-emerald-500/35 hover:border-emerald-400/60 shadow-lg shadow-emerald-950/20 active:scale-[0.99] disabled:opacity-50 text-xs font-mono font-bold rounded-xl flex items-center justify-center space-x-2 transition duration-250 cursor-pointer">
-                  <svg class="w-4 h-4 fill-current shrink-0" viewBox="0 0 24 24">
-                    <path
-                      d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L0 24l6.335-1.662c1.8.983 3.834 1.493 5.903 1.495h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z" />
-                  </svg>
-                  <span>{{ isSubmitting && lastUsedChannel === 'whatsapp' ? 'Opening Chat...' : 'Send via WhatsApp'
-                    }}</span>
-                </button>
               </div>
             </div>
           </div>
@@ -638,10 +579,10 @@ onUnmounted(() => {
             <CheckCircle class="w-5 h-5 text-emerald-400 shrink-0" />
             <div class="text-left font-sans min-w-0">
               <p class="text-xs text-white font-bold leading-tight">
-                {{ lastUsedChannel === 'email' ? 'Opening Email Draft' : 'Opening WhatsApp Chat' }}
+                Opening Email Draft
               </p>
               <p class="text-[10px] text-slate-400 leading-normal mt-0.5">
-                {{ lastUsedChannel === 'email' ? 'A friendly email draft is ready for you to send!' : 'Your message has been pre - filled and is opening in WhatsApp!' }}
+                A friendly email draft is ready for you to send!
               </p>
             </div>
           </div>
@@ -686,18 +627,6 @@ onUnmounted(() => {
           <a :href="`mailto:${PORTFOLIO_CONFIG.personal.email}`" title="Send Direct Email"
             class="hover:text-[#EA4335] hover:scale-110 active:scale-95 transition">
             <Mail class="w-4 h-4" />
-          </a>
-          <a :href="`tel:${PORTFOLIO_CONFIG.personal.phone.replace(/\s+/g, '')}`" title="Direct Phone Line"
-            class="hover:text-indigo-400 hover:scale-110 active:scale-95 transition">
-            <Phone class="w-4 h-4" />
-          </a>
-          <a :href="`https://wa.me/${PORTFOLIO_CONFIG.personal.phone.replace(/[^0-9]/g, '')}`" target="_blank"
-            rel="noopener noreferrer" title="Chat on WhatsApp"
-            class="hover:text-[#25D366] hover:scale-110 active:scale-95 transition">
-            <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24">
-              <path
-                d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L0 24l6.335-1.662c1.8.983 3.834 1.493 5.903 1.495h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z" />
-            </svg>
           </a>
         </div>
       </div>

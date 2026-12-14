@@ -116,8 +116,6 @@ I'm always open to interesting conversations and collaboration opportunities!
 - 🌐 **Portfolio:** [dsoumyajit.in](https://dsoumyajit.in)
 - 💼 **LinkedIn:** [linkedin.com/in/dsoumyajit](https://linkedin.com/in/dsoumyajit/)
 - 📧 **Email:** [hello@dsoumyajit.in](mailto:hello@dsoumyajit.in)
-- 📱 **Phone:** [+91 9647395037](tel:+919647395037)
-- 💬 **WhatsApp:** [Chat on WhatsApp](https://wa.me/919647395037)
 
 ---
 
