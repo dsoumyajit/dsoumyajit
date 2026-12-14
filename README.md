@@ -1,12 +1,12 @@
 <div align="center">
   <h1>👋 Hi, I'm Soumyajit Das</h1>
-  <h3>Product Engineer @ DeltaX | Full-Stack Developer</h3>
+  <h3>Product Engineer @ DeltaX | Backend &amp; Full-Stack | C# · .NET · Vue.js</h3>
   
   <p>
     <a href="https://dsoumyajit.in"><img src="https://img.shields.io/badge/Portfolio-dsoumyajit.in-4F46E5?style=flat-square&logo=google-chrome&logoColor=white" alt="Portfolio"></a>
     <a href="https://linkedin.com/in/dsoumyajit"><img src="https://img.shields.io/badge/LinkedIn-dsoumyajit-0A66C2?style=flat-square&logo=linkedin" alt="LinkedIn"></a>
     <a href="https://github.com/dsoumyajit"><img src="https://img.shields.io/badge/GitHub-dsoumyajit-181717?style=flat-square&logo=github" alt="GitHub"></a>
-    <a href="mailto:dsoumyajit.co@gmail.com"><img src="https://img.shields.io/badge/Email-dsoumyajit.co%40gmail.com-EA4335?style=flat-square&logo=gmail&logoColor=white" alt="Email"></a>
+    <a href="mailto:hello@dsoumyajit.in"><img src="https://img.shields.io/badge/Email-hello%40dsoumyajit.in-EA4335?style=flat-square&logo=gmail&logoColor=white" alt="Email"></a>
   </p>
 </div>
 
@@ -14,9 +14,9 @@
 
 ## 👨‍💻 About Me
 
-Product Engineer with **3.5+ years** of hands-on experience building high-performance web applications and platform solutions using **C#, .NET, Vue.js, SQL Server, Redis**, and **REST APIs**. Experienced in AdTech integrations, deployment automation, frontend modernization, and performance optimization across large-scale systems.
+Software engineer with **3.5+ years** of experience building backend services, APIs and frontend features for an ad-tech platform, using **C#/.NET, Vue.js, SQL Server** and **Redis**. I take features from API design and ad platform integrations through UI, deployment and monitoring.
 
-Currently contributing to **DeltaX's in-house AdServer** and AI-driven platform initiatives while mentoring junior engineers and owning end-to-end feature delivery. Known for clean, modular code, strong debugging skills, and building reliable, maintainable systems.
+Strong in performance, security and developer productivity, and I mentor junior engineers. Currently working on **DeltaX's in-house AdServer**, ad platform integrations and **MCP servers** for AI-driven campaign launches.
 
 📍 **Based in:** Bangalore, Karnataka  
 🌐 **Portfolio:** [dsoumyajit.in](https://dsoumyajit.in)  
@@ -28,35 +28,35 @@ Currently contributing to **DeltaX's in-house AdServer** and AI-driven platform 
 
 ### **Languages**
 
-`C#` `JavaScript` `TypeScript` `SQL` `HTML` `CSS`
+`C#` `TypeScript` `JavaScript` `SQL`
 
-### **Frontend Development**
+### **Backend & APIs**
 
-`Vue.js` `Tailwind CSS` `Bootstrap` `Vuetify` `iView`
+`.NET Core` `.NET Framework` `ASP.NET MVC` `REST APIs` `API Design` `LINQ` `Dapper` `Entity Framework` `Node.js`
 
-### **Backend & Caching**
+### **Frontend**
 
-`.NET Core` `.NET Framework` `ASP.NET MVC` `Node.js` `LINQ` `Redis`
+`Vue.js` `React.js` `HTML` `CSS` `Tailwind CSS` `Vuetify` `Bootstrap`
 
-### **Databases & ORMs**
+### **Databases**
 
-`SQL Server` `Dapper` `Entity Framework` `Service-Repository Pattern`
+`SQL Server (T-SQL, stored procedures)` `Redis`
 
-### **DevOps & Infrastructure**
+### **Cloud & DevOps**
 
-`Jenkins` `IIS` `Git` `Bitbucket` `NuGet` `CI/CD Pipelines`
+`AWS (Route 53, CloudFront)` `Docker` `Kamal` `Jenkins` `CI/CD` `IIS` `Git` `Bitbucket` `NuGet`
 
-### **Testing & Debugging**
+### **Integrations & AI**
 
-`ViTest` `SpecFlow` `Chrome DevTools` `Burp Suite`
+`Meta Ads API` `Google Ads API` `LinkedIn` `Pinterest` `Reddit` `Moloco` `MCP Servers` `AI Integration`
 
-### **API & Integrations**
+### **Testing & Security**
 
-`REST APIs` `Meta Ads API` `Google Ads API` `Moloco API`
+`Vitest` `SpecFlow` `Burp Suite` `Chrome DevTools` `XSS Mitigation`
 
-### **Agile & Other Tools**
+### **Practices**
 
-`Agile` `Scrum` `Jira` `Power BI Integration` `AI Integration Concepts` `MCP Servers`
+`Agile/Scrum` `Jira` `Code Reviews` `OOP` `Service-Repository Pattern` `Technical Mentoring`
 
 ---
 
@@ -64,43 +64,40 @@ Currently contributing to **DeltaX's in-house AdServer** and AI-driven platform 
 
 ### **Product Engineer** @ [DeltaX](https://www.deltax.com)
 
-_Nov 2025 – Present_
+_Oct 2025 – Present_
 
-- Contributing to the architecture and development of DeltaX's in-house **AdServer platform** focused on scalable ad delivery and campaign execution
-- Own end-to-end delivery of features across **frontend, backend, APIs**, and deployment workflows
-- Mentor freshers and interns through code reviews and implementation guidance
-- Developed and optimized landing pages for **MG Select**, implementing SEO improvements, dynamic sitemap generation with caching, and domain routing/CDN delivery using **Route 53 and CloudFront**
-- Contribute to **AI-driven platform initiatives** focused on reducing user friction and improving advertiser workflows
-- Collaborate cross-functionally with Product, QA, DevOps, and Customer Success teams in agile sprint cycles
+- Developed an **MCP server** for campaign launcher integrations, starting with the 3 most-used platforms (**Meta, Google, DV360**) and extending it to all platforms the core platform supports, defining the tools and capabilities that AI clients use
+- Co-designed **schema-driven APIs** that decouple integrations from the UI, cutting the time to add support for a new platform from **weeks to days**
+- Own the **Meta integration** and mentor associates on other major advertising platforms (Google, LinkedIn, Reddit, Pinterest and more) through code reviews and guidance, keeping integrations aligned with evolving client requirements
+- Integrated the platform with the company's **in-house ad server** to deliver ads at scale and execute campaigns
+- Enhanced an in-house, template-based **site generator** that lets users launch new SEO-optimized sites in minutes
+- Manage deployments and CI/CD pipelines using **Docker, Kamal, Jenkins and AWS**, and integrate services with the in-house identity provider (IDP) server
+- Created an **onboarding tool** for the engineering team that automates development environment setup, getting new joiners fully set up **within a day** with minimal help from seniors
 
 ### **Associate Product Engineer** @ [DeltaX](https://www.deltax.com)
 
 _Jul 2023 – Oct 2025_
 
-- Revamped legacy frontend modules built using **.NET MVC and Knockout.js** into modern **Vue.js SPAs**, improving UX and maintainability
-- Developed and maintained **API integrations** for advertising platforms including **Meta, Google, and Moloco**
-- Built reusable Vue.js components using **ViTest-driven development** to improve maintainability and code quality
-- Contributed as part of the technology partner team for **JioCinema**, including development and optimization of the **ads.jiocinema.com** landing platform
-- Automated deployment workflows using **Bitbucket and Jenkins webhooks**, improving deployment efficiency
-- **Redesigned the platform build strategy**, reducing build times by **~80%** (30–40 mins → 5–10 mins)
-- Resolved major **cross-site scripting (XSS) vulnerabilities**, significantly strengthening platform security
-- Improved **Power BI embed token lifespan** from 2 to 4 months through **Redis-based caching optimization**
+- Re-architected the platform build process, cutting build times by **~80%** (30–40 min → 5–10 min) and speeding up development and releases
+- Identified and fixed major **cross-site scripting (XSS)** vulnerabilities across the platform
+- Optimized **Power BI embed token** usage, doubling the lifespan (2 → 4 months) and cutting the cost of generating unnecessary tokens
+- Migrated **~100 legacy .NET MVC and Knockout.js modules** to Vue.js single-page apps with reusable, tested components; code splitting cut bundle size from **30–40 MB to a few KB**
+- Implemented and maintained API integrations with advertising platforms such as **Meta, Google and Moloco** for campaign and ad exports
+- Built and maintained scalable .NET services (hosted on IIS) and shared internal NuGet packages, and automated deployments with Jenkins and Bitbucket
+- Set up internal monitoring tools with automated alerts and metrics for faster issue detection
+- Contributed to a technology partner team for a major streaming platform, developing and optimizing its ads landing platform
 
 ### **Associate Product Engineer Intern** @ [DeltaX](https://www.deltax.com)
 
 _Jan 2023 – Jun 2023_
 
-- Completed an intensive full-stack engineering bootcamp focused on backend development, application architecture, REST APIs, frontend engineering, and DevOps fundamentals
-- Built CRUD-based applications using **.NET Core, SQL Server, Dapper**, and **Entity Framework**
-- Developed RESTful APIs following modular backend design principles
-- Successfully transitioned from engineering bootcamp trainee to full-time Associate Product Engineer
+- Completed a full-stack training program (**.NET Core, SQL Server, Dapper, Entity Framework, Vue.js, CI/CD**); developed CRUD apps and REST APIs, then converted to a full-time role
 
-### **Web Development Summer Intern** @ [Nagarro](https://www.nagarro.com)
+### **Web Development Intern** @ [Nagarro](https://www.nagarro.com)
 
 _Jul 2022 – Aug 2022_
 
-- Completed an intensive web development training program covering **HTML, CSS, JavaScript, Bootstrap, React.js, REST APIs**, and **MongoDB**
-- Built multiple frontend-focused projects involving API integrations and responsive UI development
+- Delivered frontend projects with **React.js, REST APIs and MongoDB**, plus a centralized project showcase portal
 
 ---
 
@@ -108,7 +105,7 @@ _Jul 2022 – Aug 2022_
 
 **Bachelor of Technology (B.Tech) in Information Technology**  
 Asansol Engineering College, Asansol, West Bengal  
-_2019 – 2023_
+_2019 – 2023_ · CGPA: 8.73/10
 
 ---
 
@@ -118,7 +115,7 @@ I'm always open to interesting conversations and collaboration opportunities!
 
 - 🌐 **Portfolio:** [dsoumyajit.in](https://dsoumyajit.in)
 - 💼 **LinkedIn:** [linkedin.com/in/dsoumyajit](https://linkedin.com/in/dsoumyajit/)
-- 📧 **Email:** [dsoumyajit.co@gmail.com](mailto:dsoumyajit.co@gmail.com)
+- 📧 **Email:** [hello@dsoumyajit.in](mailto:hello@dsoumyajit.in)
 - 📱 **Phone:** [+91 9647395037](tel:+919647395037)
 - 💬 **WhatsApp:** [Chat on WhatsApp](https://wa.me/919647395037)
 
